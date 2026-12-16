@@ -17,6 +17,88 @@
   const yearEl = document.getElementById("yearNow");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  // =========================================
+  // SKELETON HANDOFF (SNAPPY BOOT TRANSITION)
+  // =========================================
+  const terminalBody = document.getElementById("terminalBody");
+  if (terminalBody) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => {
+      terminalBody.classList.remove("is-booting");
+    }, reduced ? 0 : 240);
+  }
+
+  // =========================================
+  // ORIGIN-AWARE MENU
+  // =========================================
+  const originMenuBtn = document.getElementById("originMenuBtn");
+  const originMenu = document.getElementById("originMenu");
+  const copyEmailMenuBtn = document.getElementById("copyEmailMenuBtn");
+
+  function setMenuOpen(open) {
+    if (!originMenu || !originMenuBtn) return;
+    originMenu.classList.toggle("is-open", open);
+    originMenuBtn.setAttribute("aria-expanded", String(open));
+    originMenu.setAttribute("aria-hidden", String(!open));
+  }
+
+  if (originMenuBtn && originMenu) {
+    originMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMenuOpen(!originMenu.classList.contains("is-open"));
+    });
+
+    originMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!originMenu.contains(e.target) && e.target !== originMenuBtn) {
+        setMenuOpen(false);
+      }
+    });
+  }
+
+  if (copyEmailMenuBtn) {
+    copyEmailMenuBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("cdaymian@gmail.com");
+        showToast("Copied cdaymian@gmail.com!");
+      } catch {
+        showToast("Email: cdaymian@gmail.com");
+      }
+      setMenuOpen(false);
+    });
+  }
+
+  // =========================================
+  // TOGGLE SQUASH & MAGNETIC BUTTONS
+  // =========================================
+  document.querySelectorAll(".squashable, .chip").forEach((el) => {
+    el.addEventListener("click", () => {
+      el.classList.remove("is-squashed");
+      void el.offsetWidth;
+      el.classList.add("is-squashed");
+    });
+  });
+
+  const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!isTouchDevice && !reduceMotion) {
+    document.querySelectorAll(".magnetic").forEach((btn) => {
+      btn.addEventListener("mousemove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
   function showToast(msg) {

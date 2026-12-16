@@ -27,10 +27,22 @@
       </div>
       <div class="window-title">chris@munene-cv: ~/portfolio (bash)</div>
       <div class="window-actions">
-        <a href="#contact" class="win-btn">
+        <div class="origin-menu-wrap">
+          <button type="button" class="win-btn squashable" id="originMenuBtn" aria-expanded="false" aria-controls="originMenu">
+            <i class="fa-solid fa-bars-staggered"></i> <span>Menu</span>
+          </button>
+          <div class="origin-menu" id="originMenu" role="menu" aria-hidden="true">
+            <a href="#summary" role="menuitem"><span class="p-sym">$</span> ./summary</a>
+            <a href="#experience" role="menuitem"><span class="p-sym">$</span> ./experience</a>
+            <a href="#certifications" role="menuitem"><span class="p-sym">$</span> ./certs</a>
+            <a href="#contact" role="menuitem"><span class="p-sym">$</span> ./contact</a>
+            <button type="button" id="copyEmailMenuBtn" role="menuitem"><i class="fa-regular fa-copy"></i> Copy Email</button>
+          </div>
+        </div>
+        <a href="#contact" class="win-btn squashable">
           <i class="fa-solid fa-envelope"></i> <span>Contact</span>
         </a>
-        <a href="assets/CV_26.pdf" download="Christopher_Damian_Munene_CV.pdf" class="win-btn win-btn--accent" data-track="cv_download">
+        <a href="assets/CV_26.pdf" download="Christopher_Damian_Munene_CV.pdf" class="win-btn win-btn--accent magnetic squashable" data-track="cv_download">
           <i class="fa-solid fa-file-arrow-down"></i> <span>CV.pdf</span>
         </a>
       </div>
@@ -60,16 +72,16 @@
           </div>
 
           <div class="hero-links">
-            <a href="https://linkedin.com/in/christopher-d-munene-116680303" target="_blank" rel="noreferrer" class="btn btn--linkedin" data-track="linkedin_click">
+            <a href="https://linkedin.com/in/christopher-d-munene-116680303" target="_blank" rel="noreferrer" class="btn btn--linkedin magnetic squashable" data-track="linkedin_click">
               <i class="fa-brands fa-linkedin"></i> LinkedIn
             </a>
-            <a href="https://credly.com/users/christopher-damian-munene" target="_blank" rel="noreferrer" class="btn btn--ghost" data-track="credly_click">
+            <a href="https://credly.com/users/christopher-damian-munene" target="_blank" rel="noreferrer" class="btn btn--ghost magnetic squashable" data-track="credly_click">
               <i class="fa-solid fa-award"></i> Credly
             </a>
-            <a href="https://github.com/ChrisDamian" target="_blank" rel="noreferrer" class="btn btn--ghost" data-track="github_click">
+            <a href="https://github.com/ChrisDamian" target="_blank" rel="noreferrer" class="btn btn--ghost magnetic squashable" data-track="github_click">
               <i class="fa-brands fa-github"></i> GitHub
             </a>
-            <button type="button" class="btn btn--green" id="saveVcfBtn" data-track="vcard_download">
+            <button type="button" class="btn btn--green magnetic squashable" id="saveVcfBtn" data-track="vcard_download">
               <i class="fa-solid fa-address-card"></i> Save Contact (.vcf)
             </button>
           </div>
@@ -88,8 +100,13 @@
       </nav>
     </header>
 
-    <!-- TERMINAL BODY -->
-    <main class="terminal-body">
+    <!-- TERMINAL BODY (WITH BRIEF SKELETON HANDOFF) -->
+    <main class="terminal-body is-booting" id="terminalBody">
+      <div class="boot-skeleton" id="bootSkeleton" aria-hidden="true">
+        <div class="skel-line w-60"></div>
+        <div class="skel-line w-90"></div>
+        <div class="skel-line w-75"></div>
+      </div>
 
       <!-- INTERACTIVE SHELL -->
       <section class="shell-box" aria-label="Interactive Terminal">
@@ -362,7 +379,7 @@
             </div>
 
             <div class="form-foot">
-              <button type="submit" class="btn btn--green" id="sendMsgBtn">
+              <button type="submit" class="btn btn--green magnetic squashable" id="sendMsgBtn">
                 <i class="fa-solid fa-paper-plane"></i> Transmit Message
               </button>
               <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
