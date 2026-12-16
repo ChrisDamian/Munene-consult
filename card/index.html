@@ -95,6 +95,7 @@
         <a href="#education">./education</a>
         <a href="#certifications">./certs</a>
         <a href="#projects">./projects</a>
+        <a href="#play">./play</a>
         <a href="#references">./references</a>
         <a href="#contact">./contact</a>
       </nav>
@@ -121,6 +122,7 @@
           <button type="button" class="chip" data-cmd="skills">skills</button>
           <button type="button" class="chip" data-cmd="experience">experience</button>
           <button type="button" class="chip" data-cmd="certs">certs</button>
+          <button type="button" class="chip" data-cmd="play">play</button>
           <button type="button" class="chip" data-cmd="contact">contact</button>
           <button type="button" class="chip" data-cmd="clear">clear</button>
         </div>
@@ -326,21 +328,37 @@
         </div>
       </section>
 
-      <!-- 07. REFERENCES -->
+      <!-- 07. INTERACTIVE ENGAGEMENT: TERMINAL PING PONG -->
+      <section id="play" class="cv-section">
+        <div class="sec-cmd">
+          <span class="p-sym">$</span> ./play_pong.sh <span class="sec-file">--interactive</span>
+        </div>
+        <div class="sec-out pong-wrap">
+          <div class="pong-hud">
+            <span class="pong-score">YOU: <strong id="pongPlayerScore">0</strong> &nbsp;|&nbsp; CPU: <strong id="pongCpuScore">0</strong></span>
+            <div class="pong-controls">
+              <button type="button" class="btn btn--green squashable" id="pongStartBtn">
+                <i class="fa-solid fa-play"></i> <span>Start Game</span>
+              </button>
+              <button type="button" class="btn btn--ghost squashable" id="pongResetBtn">
+                <i class="fa-solid fa-rotate-left"></i> <span>Reset</span>
+              </button>
+            </div>
+          </div>
+          <canvas id="pongCanvas" class="pong-canvas" width="640" height="280" aria-label="Terminal Ping Pong Game"></canvas>
+          <p class="pong-hint">Move your mouse, touch/drag inside the arena, or use <code>↑</code> / <code>↓</code> (or <code>W</code> / <code>S</code>) to control the left paddle.</p>
+        </div>
+      </section>
+
+      <!-- 08. REFERENCES (REDACTED FOR PRIVACY) -->
       <section id="references" class="cv-section">
         <div class="sec-cmd">
           <span class="p-sym">$</span> cat <span class="sec-file">references.txt</span>
         </div>
-        <div class="sec-out two-col">
+        <div class="sec-out">
           <div class="sub-box">
-            <h3>Mr. Henry Wanyonyi</h3>
-            <p class="muted-sub">Director ICT, Ministry of Foreign and Diaspora Affairs</p>
-            <a href="tel:+254722755383" class="tel-link"><i class="fa-solid fa-phone"></i> +254 722 755383</a>
-          </div>
-          <div class="sub-box">
-            <h3>Mr. Isaac Mbela</h3>
-            <p class="muted-sub">Principal ICT Officer, Ministry of Foreign and Diaspora Affairs</p>
-            <a href="tel:+254720666695" class="tel-link"><i class="fa-solid fa-phone"></i> +254 720 666695</a>
+            <h3><i class="fa-solid fa-shield-halved"></i> References Available Upon Request</h3>
+            <p class="muted-sub">To protect referee privacy, names and direct contact details are not published publicly. Professional and academic references will be provided promptly upon request via the <a href="#contact" class="tel-link" style="margin-top:0;">contact form</a> or <a href="https://linkedin.com/in/christopher-d-munene-116680303" target="_blank" rel="noreferrer" class="tel-link" style="margin-top:0;">LinkedIn</a>.</p>
           </div>
         </div>
       </section>
@@ -392,8 +410,48 @@
 
     <footer class="window-footer">
       <span>© <span id="yearNow"></span> Christopher Damian Munene · Nairobi, Kenya</span>
-      <span>[EOF]</span>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" id="openCookiePolicyBtn">Cookie &amp; Privacy Policy</button>
+        <span>[EOF]</span>
+      </div>
     </footer>
+  </div>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie Consent" hidden>
+    <div class="cookie-text">
+      <strong><i class="fa-solid fa-cookie-bite"></i> Cookie &amp; Telemetry Notice</strong>
+      <p>Essential storage remembers your preference. With your consent, we also collect anonymous visit &amp; interaction metrics (device type, referrer source, CV downloads, LinkedIn clicks, and Ping Pong plays).</p>
+    </div>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn--green squashable" id="acceptCookiesBtn">Accept Analytics</button>
+      <button type="button" class="btn btn--ghost squashable" id="declineCookiesBtn">Essential Only</button>
+      <button type="button" class="footer-link-btn" id="bannerPolicyBtn">Read Policy</button>
+    </div>
+  </div>
+
+  <!-- COOKIE & PRIVACY POLICY MODAL -->
+  <div class="policy-modal" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle" hidden>
+    <div class="policy-card">
+      <div class="policy-head">
+        <h2 id="policyTitle"><i class="fa-solid fa-file-shield"></i> Cookie &amp; Privacy Policy</h2>
+        <button type="button" class="win-btn" id="closePolicyBtn" aria-label="Close Cookie Policy"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="policy-body">
+        <p>This static portfolio &amp; Terminal CV respects your privacy and clearly accounts for all storage and external requests:</p>
+        <ul class="term-ul">
+          <li><strong>Essential Storage (Always Active):</strong> Uses browser <code>localStorage</code> (<code>munene_cookie_consent</code>) and <code>sessionStorage</code> strictly to remember your consent choice and prevent duplicate session counts.</li>
+          <li><strong>Optional Analytics (Only If Accepted):</strong> When you click <em>Accept Analytics</em>, anonymous aggregate counters are sent to <code>abacus.jasoncameron.dev</code> for: page visits, device category (mobile vs. desktop), referrer source (e.g., LinkedIn vs. direct/QR), LinkedIn/Credly/GitHub clicks, CV PDF &amp; vCard downloads, Contact form submissions, and Terminal Ping Pong plays. No names, emails, or IP addresses are stored in analytics.</li>
+          <li><strong>Direct Contact Form:</strong> When you voluntarily submit the Contact form, your name, email, organization, and message are transmitted via <code>formsubmit.co</code> directly to <code>cdaymian@gmail.com</code> solely to reply to your inquiry.</li>
+          <li><strong>Fonts &amp; Icons:</strong> Loads Google Fonts (<code>Inter</code>, <code>JetBrains Mono</code>) and Font Awesome icons from Cloudflare CDN.</li>
+          <li><strong>Change Preference Anytime:</strong> You can switch between <em>Accept Analytics</em> and <em>Essential Only</em> below at any time.</li>
+        </ul>
+      </div>
+      <div class="policy-foot">
+        <button type="button" class="btn btn--green" id="modalAcceptBtn">Accept Analytics</button>
+        <button type="button" class="btn btn--ghost" id="modalDeclineBtn">Use Essential Only</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

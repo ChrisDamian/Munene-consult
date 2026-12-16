@@ -207,11 +207,16 @@
         <button type="button" class="btn" id="refreshStats"><i class="fa-solid fa-rotate"></i> Refresh</button>
       </div>
       <div class="stats-grid">
-        <div class="stat-card"><span class="stat-val" id="m-visits">—</span><span class="stat-lbl">Page Visits</span></div>
+        <div class="stat-card"><span class="stat-val" id="m-visits">—</span><span class="stat-lbl">Consented Visits</span></div>
         <div class="stat-card"><span class="stat-val" id="m-linkedin_click">—</span><span class="stat-lbl">LinkedIn Clicks</span></div>
         <div class="stat-card"><span class="stat-val" id="m-cv_download">—</span><span class="stat-lbl">CV PDF Downloads</span></div>
         <div class="stat-card"><span class="stat-val" id="m-vcard_download">—</span><span class="stat-lbl">vCard Saves</span></div>
         <div class="stat-card"><span class="stat-val" id="m-contact_submit">—</span><span class="stat-lbl">Contact Forms</span></div>
+        <div class="stat-card"><span class="stat-val" id="m-pong_plays">—</span><span class="stat-lbl">Ping Pong Plays</span></div>
+        <div class="stat-card"><span class="stat-val" id="m-mobile_visits">—</span><span class="stat-lbl">Mobile Visitors</span></div>
+        <div class="stat-card"><span class="stat-val" id="m-desktop_visits">—</span><span class="stat-lbl">Desktop Visitors</span></div>
+        <div class="stat-card"><span class="stat-val" id="m-linkedin_ref">—</span><span class="stat-lbl">From LinkedIn</span></div>
+        <div class="stat-card"><span class="stat-val" id="m-direct_qr_visits">—</span><span class="stat-lbl">Direct / QR Scans</span></div>
       </div>
       <p class="status-note" id="statsNote">Fetching metrics from abacus.jasoncameron.dev...</p>
     </section>
@@ -314,7 +319,18 @@
       }, 1500);
     });
 
-    const METRICS = ["visits", "linkedin_click", "cv_download", "vcard_download", "contact_submit"];
+    const METRICS = [
+      "visits",
+      "linkedin_click",
+      "cv_download",
+      "vcard_download",
+      "contact_submit",
+      "pong_plays",
+      "mobile_visits",
+      "desktop_visits",
+      "linkedin_ref",
+      "direct_qr_visits"
+    ];
     async function loadStats() {
       const note = document.getElementById("statsNote");
       note.textContent = "Refreshing...";

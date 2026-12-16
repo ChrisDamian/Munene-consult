@@ -725,6 +725,189 @@ html, body {
 .form-status { font-family: var(--mono); font-size: 0.78rem; color: var(--green); }
 .form-status.error { color: #f87171; }
 
+/* Ping Pong Mini-Game */
+.pong-wrap {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.pong-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pong-score {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.pong-score strong {
+  color: var(--green);
+  font-size: 1.05rem;
+}
+
+.pong-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pong-canvas {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  aspect-ratio: 640 / 280;
+  margin: 0 auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--border-hi);
+  background: #03070b;
+  touch-action: none;
+}
+
+.pong-hint {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  color: var(--dim);
+}
+
+.pong-hint code {
+  color: var(--cyan);
+}
+
+/* Footer & Cookie Policy */
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.footer-link-btn {
+  background: none;
+  border: none;
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.footer-link-btn:hover { color: var(--green); }
+
+/* Cookie Consent Banner */
+.cookie-banner {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(940px, calc(100% - 1.5rem));
+  background: #0c121e;
+  border: 1px solid var(--border-hi);
+  border-radius: 10px;
+  padding: 0.95rem 1.15rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+  z-index: 90;
+}
+
+.cookie-banner[hidden] { display: none; }
+
+.cookie-text {
+  flex: 1 1 320px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.cookie-text strong {
+  display: block;
+  font-family: var(--mono);
+  color: var(--green);
+  margin-bottom: 0.2rem;
+}
+
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Cookie Policy Modal */
+.policy-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 11, 0.8);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 110;
+}
+
+.policy-modal[hidden] { display: none; }
+
+.policy-card {
+  width: 100%;
+  max-width: 620px;
+  background: var(--bg-win);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.policy-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+}
+
+.policy-head h2 {
+  font-family: var(--mono);
+  font-size: 1rem;
+  color: var(--green);
+}
+
+.policy-body {
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.policy-body code {
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.policy-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.85rem;
+}
+
 /* Footer */
 .window-footer {
   padding: 0.9rem 1.75rem;
