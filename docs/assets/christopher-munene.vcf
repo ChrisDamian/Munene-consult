@@ -2,11 +2,10 @@ BEGIN:VCARD
 VERSION:3.0
 N:Munene;Christopher;Damian;;
 FN:Christopher Damian Munene
-ORG:MCD Cloud Infrastructure
-TITLE:Principal Cloud & Security Architect
+TITLE:IT & Information Security Professional
 TEL;TYPE=WORK,VOICE:+254768698896
 EMAIL;TYPE=PREF,INTERNET:cdaymian@gmail.com
 ADR;TYPE=WORK:;;Nairobi;;;Kenya
 URL:https://linkedin.com/in/christopher-d-munene-116680303
-NOTE:Multi-Cloud Engineering (OCI & Azure), Cybersecurity & Sovereign Architectures. Formerly Munene Consult.
+NOTE:BSc Information Security & Forensics | Vulnerability Assessment, Cloud Security (Azure/OCI), ICT Systems Support.
 END:VCARD

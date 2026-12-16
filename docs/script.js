@@ -1,8 +1,7 @@
 (() => {
   const PROFILE = {
     name: "Christopher Damian Munene",
-    org: "MCD Cloud Infrastructure",
-    title: "Principal Cloud & Security Architect",
+    title: "IT & Information Security Professional",
     phone: "+254768698896",
     email: "cdaymian@gmail.com",
     linkedin: "https://linkedin.com/in/christopher-d-munene-116680303",
@@ -12,8 +11,7 @@
       "VERSION:3.0",
       "N:Munene;Christopher;Damian;;",
       "FN:Christopher Damian Munene",
-      "ORG:MCD Cloud Infrastructure",
-      "TITLE:Principal Cloud & Security Architect",
+      "TITLE:IT & Information Security Professional",
       "TEL;TYPE=WORK,VOICE:+254768698896",
       "EMAIL;TYPE=PREF,INTERNET:cdaymian@gmail.com",
       "ADR;TYPE=WORK:;;Nairobi;;;Kenya",
@@ -38,70 +36,67 @@
   }
 
   // =========================================
-  // 3D FLIP & MOUSE TILT
+  // MATRIX NUMBERS RAIN (HEADER ONLY)
   // =========================================
-  const cardWrapper = document.getElementById("cardWrapper");
-  const cardInner = document.getElementById("cardInner");
-  let isFlipped = false;
+  const canvas = document.getElementById("matrixHeaderCanvas");
+  const headerEl = document.querySelector(".terminal-header");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function setFlipped(flipped) {
-    isFlipped = flipped;
-    cardInner.classList.toggle("is-flipped", isFlipped);
-    if (isFlipped) {
-      cardWrapper.style.transform = "rotateX(0deg) rotateY(0deg)";
+  if (canvas && headerEl && !prefersReducedMotion) {
+    const ctx = canvas.getContext("2d");
+    const chars = "0101010123456789ABCDEF";
+    const fontSize = 14;
+    let columns = 0;
+    let drops = [];
+
+    function resizeMatrix() {
+      canvas.width = headerEl.clientWidth;
+      canvas.height = headerEl.clientHeight;
+      columns = Math.max(1, Math.floor(canvas.width / fontSize));
+      const rows = Math.max(1, Math.floor(canvas.height / fontSize));
+      drops = Array.from({ length: columns }, () => Math.floor(Math.random() * rows));
     }
+
+    resizeMatrix();
+    window.addEventListener("resize", resizeMatrix);
+
+    let lastFrame = 0;
+    function drawMatrix(now) {
+      if (now - lastFrame >= 55) {
+        lastFrame = now;
+        ctx.fillStyle = "rgba(4, 8, 14, 0.14)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = `${fontSize}px 'JetBrains Mono', monospace`;
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillStyle = Math.random() > 0.92 ? "#a7f3d0" : "#22c55e";
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.965) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }
+      requestAnimationFrame(drawMatrix);
+    }
+
+    requestAnimationFrame(drawMatrix);
   }
 
-  ["flipToQrBtn", "flipToQrBtn2", "connectFlipQrBtn"].forEach((id) => {
+  // =========================================
+  // HEADER QR JUMP BUTTONS
+  // =========================================
+  ["openQrModalBtn", "headerQrBtn"].forEach((id) => {
     const btn = document.getElementById(id);
     if (btn) {
       btn.addEventListener("click", () => {
-        setFlipped(true);
-        if (window.innerWidth <= 980) {
-          cardWrapper.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+        const target = document.getElementById("qr-share");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     }
   });
-
-  const quickQrBtn = document.getElementById("quickQrBtn");
-  if (quickQrBtn) {
-    quickQrBtn.addEventListener("click", () => {
-      setFlipped(!isFlipped);
-      if (window.innerWidth <= 980) {
-        cardWrapper.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    });
-  }
-
-  const flipToFrontBtn = document.getElementById("flipToFrontBtn");
-  if (flipToFrontBtn) {
-    flipToFrontBtn.addEventListener("click", () => setFlipped(false));
-  }
-
-  // Subtle 3D tilt only on desktop & when showing front
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isTouch = window.matchMedia("(pointer: coarse)").matches;
-
-  if (!prefersReducedMotion && !isTouch && cardWrapper) {
-    cardWrapper.addEventListener("mousemove", (e) => {
-      if (isFlipped) return;
-      const rect = cardWrapper.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-
-      const rotateY = (x - 0.5) * 10;
-      const rotateX = (0.5 - y) * 10;
-
-      cardWrapper.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-      cardWrapper.style.setProperty("--mouse-x", `${(x * 100).toFixed(1)}%`);
-      cardWrapper.style.setProperty("--mouse-y", `${(y * 100).toFixed(1)}%`);
-    });
-
-    cardWrapper.addEventListener("mouseleave", () => {
-      cardWrapper.style.transform = "rotateX(0deg) rotateY(0deg)";
-    });
-  }
 
   // =========================================
   // QR CODE GENERATOR (3 MODES)
@@ -125,8 +120,8 @@
     if (!qrContainer || typeof QRCode === "undefined") return;
 
     let payload = getSharePageUrl();
-    let subtitle = "Point any phone camera to open this interactive card & CV.";
-    let caption = "CHRISTOPHER D. MUNENE · CARD URL";
+    let subtitle = "Scan with any phone camera to open this CV, visit LinkedIn, or save contact details.";
+    let caption = "CV URL · SCAN TO OPEN";
 
     if (mode === "vcard") {
       payload = PROFILE.vcardText;
@@ -135,7 +130,7 @@
     } else if (mode === "linkedin") {
       payload = PROFILE.linkedin;
       subtitle = "Scan to open Christopher's LinkedIn profile directly.";
-      caption = "LINKEDIN · CHRISTOPHER D. MUNENE";
+      caption = "LINKEDIN · CHRISTOPHER MUNENE";
     }
 
     qrContainer.innerHTML = "";
@@ -143,7 +138,7 @@
       text: payload,
       width: 196,
       height: 196,
-      colorDark: "#060a14",
+      colorDark: "#04080e",
       colorLight: "#ffffff",
       correctLevel: QRCode.CorrectLevel.M
     });
@@ -166,25 +161,13 @@
 
   renderQR("page");
 
-  // Copy Share Link
-  const copyLinkBtn = document.getElementById("copyLinkBtn");
-  if (copyLinkBtn) {
-    copyLinkBtn.addEventListener("click", async () => {
-      const target = currentQrMode === "linkedin" ? PROFILE.linkedin : getSharePageUrl();
-      try {
-        await navigator.clipboard.writeText(target);
-        showToast("Link copied to clipboard!");
-      } catch {
-        showToast("Copy failed — select URL from browser bar.");
-      }
-    });
-  }
-
-  // Download QR as PNG with clean white border
+  // =========================================
+  // DOWNLOAD QR PNG, VCARD, BOTH & SHARE
+  // =========================================
   function buildQrCanvas() {
-    const canvas = qrContainer.querySelector("canvas");
-    const img = qrContainer.querySelector("img");
-    const source = canvas || img;
+    const canvasEl = qrContainer.querySelector("canvas");
+    const imgEl = qrContainer.querySelector("img");
+    const source = canvasEl || imgEl;
     if (!source) return null;
 
     const pad = 24;
@@ -197,10 +180,10 @@
     ctx.fillRect(0, 0, out.width, out.height);
     ctx.drawImage(source, pad, pad, 196, 196);
 
-    ctx.fillStyle = "#0f172a";
+    ctx.fillStyle = "#04080e";
     ctx.font = "bold 11px monospace";
     ctx.textAlign = "center";
-    ctx.fillText("CHRISTOPHER D. MUNENE · MCD CLOUD", out.width / 2, out.height - 12);
+    ctx.fillText("CHRISTOPHER D. MUNENE · CV", out.width / 2, out.height - 12);
     return out;
   }
 
@@ -244,17 +227,25 @@
   const downloadQrBtn = document.getElementById("downloadQrBtn");
   if (downloadQrBtn) downloadQrBtn.addEventListener("click", () => downloadQrPng(true));
 
-  ["saveVcfBtn", "connectDownloadVcfBtn"].forEach((id) => {
-    const btn = document.getElementById(id);
-    if (btn) btn.addEventListener("click", () => downloadVcf(true));
-  });
+  const saveVcfBtn = document.getElementById("saveVcfBtn");
+  if (saveVcfBtn) saveVcfBtn.addEventListener("click", () => downloadVcf(true));
 
-  ["downloadBothBtn", "connectDownloadBothBtn"].forEach((id) => {
-    const btn = document.getElementById(id);
-    if (btn) btn.addEventListener("click", downloadBoth);
-  });
+  const downloadBothBtn = document.getElementById("downloadBothBtn");
+  if (downloadBothBtn) downloadBothBtn.addEventListener("click", downloadBoth);
 
-  // Web Share API (with clipboard fallback)
+  const copyLinkBtn = document.getElementById("copyLinkBtn");
+  if (copyLinkBtn) {
+    copyLinkBtn.addEventListener("click", async () => {
+      const target = currentQrMode === "linkedin" ? PROFILE.linkedin : getSharePageUrl();
+      try {
+        await navigator.clipboard.writeText(target);
+        showToast("Link copied to clipboard!");
+      } catch {
+        showToast("Copy link from browser bar.");
+      }
+    });
+  }
+
   const shareCardBtn = document.getElementById("shareCardBtn");
   if (shareCardBtn) {
     shareCardBtn.addEventListener("click", async () => {
@@ -262,8 +253,8 @@
       if (navigator.share) {
         try {
           await navigator.share({
-            title: "Christopher D. Munene | MCD Cloud Infrastructure",
-            text: "Connect with Christopher Damian Munene — Principal Cloud & Security Architect.",
+            title: "Christopher Damian Munene | CV & Portfolio",
+            text: "IT & Information Security Professional — View CV & connect on LinkedIn.",
             url: shareUrl
           });
           return;
@@ -275,22 +266,21 @@
         await navigator.clipboard.writeText(shareUrl);
         showToast("Share link copied to clipboard!");
       } catch {
-        showToast("Copy link from the browser address bar.");
+        showToast("Copy link from browser bar.");
       }
     });
   }
 
   // =========================================
-  // LIVE VISIT TRACKER (CounterAPI + Session Guard)
+  // LIVE VISIT TRACKER
   // =========================================
   const visitCountEl = document.getElementById("visitCount");
   const visitBadgeEl = document.getElementById("visitBadge");
 
   async function trackVisit() {
     if (!visitCountEl || !visitBadgeEl) return;
-    // Only count live http(s) visits, or read count locally
     const isLive = window.location.protocol === "http:" || window.location.protocol === "https:";
-    const sessionKey = "mcd_card_visited";
+    const sessionKey = "munene_cv_visited";
     const alreadyCounted = sessionStorage.getItem(sessionKey) === "1";
     const endpoint = (!alreadyCounted && isLive)
       ? "https://api.counterapi.dev/v1/chrisdamian-munene-consult/visits/up"
@@ -312,27 +302,4 @@
   }
 
   trackVisit();
-
-  // =========================================
-  // CV TAB NAVIGATION
-  // =========================================
-  const cvTabs = document.querySelectorAll(".cv-tab");
-  const tabPanes = document.querySelectorAll(".tab-pane");
-
-  cvTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const targetId = `tab-${tab.dataset.tab}`;
-
-      cvTabs.forEach((t) => {
-        t.classList.remove("active");
-        t.setAttribute("aria-selected", "false");
-      });
-      tab.classList.add("active");
-      tab.setAttribute("aria-selected", "true");
-
-      tabPanes.forEach((pane) => {
-        pane.classList.toggle("active", pane.id === targetId);
-      });
-    });
-  });
 })();
