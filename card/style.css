@@ -344,7 +344,12 @@ html, body {
   transition: all 0.18s ease;
 }
 
-.cmd-nav a:hover { color: var(--green); border-color: var(--border-hi); }
+.cmd-nav a:hover,
+.cmd-nav a.is-active {
+  color: var(--green);
+  border-color: var(--border-hi);
+  background: rgba(74, 222, 128, 0.1);
+}
 
 /* =========================================
    TERMINAL BODY & INTERACTIVE SHELL

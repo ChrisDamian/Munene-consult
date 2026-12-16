@@ -257,6 +257,34 @@
   });
 
   // =========================================
+  // ACTIVE SCROLLSPY ON ./NAV PILLS
+  // =========================================
+  const navLinks = Array.from(document.querySelectorAll(".cmd-nav a"));
+  const sections = Array.from(document.querySelectorAll(".cv-section[id]"));
+
+  function setActiveNav(id) {
+    navLinks.forEach((link) => {
+      link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+    });
+  }
+
+  if (sections.length && navLinks.length && "IntersectionObserver" in window) {
+    setActiveNav(sections[0].id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveNav(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
+  // =========================================
   // SAVE CONTACT (.VCF)
   // =========================================
   const saveVcfBtn = document.getElementById("saveVcfBtn");
