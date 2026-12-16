@@ -5,7 +5,6 @@
     phone: "+254768698896",
     email: "cdaymian@gmail.com",
     linkedin: "https://linkedin.com/in/christopher-d-munene-116680303",
-    githubPagesFallback: "https://chrisdamian.github.io/Munene-consult/",
     vcardText: [
       "BEGIN:VCARD",
       "VERSION:3.0",
@@ -36,7 +35,7 @@
   }
 
   // =========================================
-  // MATRIX NUMBERS RAIN (HEADER ONLY)
+  // CLASSIC MATRIX NUMBERS RAIN (HEADER ONLY)
   // =========================================
   const canvas = document.getElementById("matrixHeaderCanvas");
   const headerEl = document.querySelector(".terminal-header");
@@ -44,8 +43,8 @@
 
   if (canvas && headerEl && !prefersReducedMotion) {
     const ctx = canvas.getContext("2d");
-    const chars = "0101010123456789ABCDEF";
-    const fontSize = 14;
+    const digits = "0123456789";
+    const fontSize = 15;
     let columns = 0;
     let drops = [];
 
@@ -62,18 +61,21 @@
 
     let lastFrame = 0;
     function drawMatrix(now) {
-      if (now - lastFrame >= 55) {
+      if (now - lastFrame >= 50) {
         lastFrame = now;
-        ctx.fillStyle = "rgba(4, 8, 14, 0.14)";
+        ctx.fillStyle = "rgba(4, 8, 14, 0.16)";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.font = `${fontSize}px 'JetBrains Mono', monospace`;
+        ctx.font = `600 ${fontSize}px 'JetBrains Mono', monospace`;
         for (let i = 0; i < drops.length; i++) {
-          const text = chars[Math.floor(Math.random() * chars.length)];
-          ctx.fillStyle = Math.random() > 0.92 ? "#a7f3d0" : "#22c55e";
-          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+          const char = digits[Math.floor(Math.random() * digits.length)];
+          const y = drops[i] * fontSize;
 
-          if (drops[i] * fontSize > canvas.height && Math.random() > 0.965) {
+          // Bright leading digit + classic matrix green trail
+          ctx.fillStyle = Math.random() > 0.85 ? "#bbf7d0" : "#22c55e";
+          ctx.fillText(char, i * fontSize, y);
+
+          if (y > canvas.height && Math.random() > 0.96) {
             drops[i] = 0;
           }
           drops[i]++;
@@ -86,220 +88,149 @@
   }
 
   // =========================================
-  // HEADER QR JUMP BUTTONS
+  // INTERACTIVE TERMINAL SHELL
   // =========================================
-  ["openQrModalBtn", "headerQrBtn"].forEach((id) => {
-    const btn = document.getElementById(id);
-    if (btn) {
-      btn.addEventListener("click", () => {
-        const target = document.getElementById("qr-share");
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
-    }
-  });
+  const shellForm = document.getElementById("shellForm");
+  const shellInput = document.getElementById("shellInput");
+  const shellOutput = document.getElementById("shellOutput");
+  const shellChips = document.querySelectorAll(".shell-chip");
 
-  // =========================================
-  // QR CODE GENERATOR (3 MODES)
-  // =========================================
-  const qrContainer = document.getElementById("qrcode");
-  const qrSubtitle = document.getElementById("qrSubtitle");
-  const qrCaptionLabel = document.getElementById("qrCaptionLabel");
-  const qrModeBtns = document.querySelectorAll(".qr-mode-btn");
+  const COMMANDS = {
+    help: {
+      text: "Available commands: whoami, summary, skills, experience, education, certs, projects, references, contact, clear"
+    },
+    whoami: {
+      text: "Christopher Damian Munene — IT & Information Security Professional (Nairobi, Kenya) | BSc Information Security & Forensics"
+    },
+    summary: { text: "Jumping to ./summary ...", scroll: "#summary" },
+    skills: { text: "Listing ./core_skills ...", scroll: "#skills" },
+    experience: { text: "Opening experience.log ...", scroll: "#experience" },
+    education: { text: "Opening education.txt ...", scroll: "#education" },
+    certs: { text: "Listing ./certifications ...", scroll: "#certifications" },
+    projects: { text: "Listing ./projects ...", scroll: "#projects" },
+    references: { text: "Opening references.txt ...", scroll: "#references" },
+    contact: { text: "Opening ./contact form ...", scroll: "#contact" }
+  };
 
-  function getSharePageUrl() {
-    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-      return window.location.href.split("#")[0];
+  function runCommand(raw) {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd || !shellOutput) return;
+
+    if (cmd === "clear") {
+      shellOutput.innerHTML = `<p class="shell-hint">Terminal cleared. Type <code>help</code> to list commands.</p>`;
+      return;
     }
-    return PROFILE.githubPagesFallback;
+
+    const entry = document.createElement("div");
+    entry.className = "shell-entry";
+    const match = COMMANDS[cmd];
+
+    if (match) {
+      entry.textContent = `$ ${cmd}\n${match.text}`;
+      shellOutput.appendChild(entry);
+      if (match.scroll) {
+        const target = document.querySelector(match.scroll);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } else {
+      entry.textContent = `$ ${cmd}\nbash: ${cmd}: command not found. Type 'help' for available commands.`;
+      shellOutput.appendChild(entry);
+    }
+    shellOutput.scrollTop = shellOutput.scrollHeight;
   }
 
-  let currentQrMode = "page";
-
-  function renderQR(mode) {
-    currentQrMode = mode;
-    if (!qrContainer || typeof QRCode === "undefined") return;
-
-    let payload = getSharePageUrl();
-    let subtitle = "Scan with any phone camera to open this CV, visit LinkedIn, or save contact details.";
-    let caption = "CV URL · SCAN TO OPEN";
-
-    if (mode === "vcard") {
-      payload = PROFILE.vcardText;
-      subtitle = "Scan to save Christopher's phone, email & LinkedIn directly to contacts.";
-      caption = "VCARD 3.0 · OFFLINE CONTACT";
-    } else if (mode === "linkedin") {
-      payload = PROFILE.linkedin;
-      subtitle = "Scan to open Christopher's LinkedIn profile directly.";
-      caption = "LINKEDIN · CHRISTOPHER MUNENE";
-    }
-
-    qrContainer.innerHTML = "";
-    new QRCode(qrContainer, {
-      text: payload,
-      width: 196,
-      height: 196,
-      colorDark: "#04080e",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.M
+  if (shellForm && shellInput) {
+    shellForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runCommand(shellInput.value);
+      shellInput.value = "";
     });
-
-    if (qrSubtitle) qrSubtitle.textContent = subtitle;
-    if (qrCaptionLabel) qrCaptionLabel.textContent = caption;
   }
 
-  qrModeBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      qrModeBtns.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      renderQR(btn.dataset.qrMode);
+  shellChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      runCommand(chip.dataset.cmd);
     });
   });
 
-  renderQR("page");
-
   // =========================================
-  // DOWNLOAD QR PNG, VCARD, BOTH & SHARE
+  // SAVE CONTACT (.VCF)
   // =========================================
-  function buildQrCanvas() {
-    const canvasEl = qrContainer.querySelector("canvas");
-    const imgEl = qrContainer.querySelector("img");
-    const source = canvasEl || imgEl;
-    if (!source) return null;
-
-    const pad = 24;
-    const out = document.createElement("canvas");
-    out.width = 196 + pad * 2;
-    out.height = 196 + pad * 2 + 24;
-    const ctx = out.getContext("2d");
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, out.width, out.height);
-    ctx.drawImage(source, pad, pad, 196, 196);
-
-    ctx.fillStyle = "#04080e";
-    ctx.font = "bold 11px monospace";
-    ctx.textAlign = "center";
-    ctx.fillText("CHRISTOPHER D. MUNENE · CV", out.width / 2, out.height - 12);
-    return out;
-  }
-
-  function downloadQrPng(showNotice = true) {
-    const out = buildQrCanvas();
-    if (!out) {
-      if (showNotice) showToast("QR code is still loading.");
-      return false;
-    }
-    const link = document.createElement("a");
-    link.download = `christopher-munene-${currentQrMode}-qr.png`;
-    link.href = out.toDataURL("image/png");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    if (showNotice) showToast("QR Pass PNG downloaded!");
-    return true;
-  }
-
-  function downloadVcf(showNotice = true) {
-    const blob = new Blob([PROFILE.vcardText], { type: "text/vcard;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "Christopher_Damian_Munene.vcf";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    if (showNotice) showToast("Contact card (.vcf) downloaded!");
-  }
-
-  function downloadBoth() {
-    const ok = downloadQrPng(false);
-    setTimeout(() => {
-      downloadVcf(false);
-      showToast(ok ? "Downloaded QR PNG + vCard (.vcf)!" : "Downloaded vCard (.vcf)!");
-    }, 180);
-  }
-
-  const downloadQrBtn = document.getElementById("downloadQrBtn");
-  if (downloadQrBtn) downloadQrBtn.addEventListener("click", () => downloadQrPng(true));
-
   const saveVcfBtn = document.getElementById("saveVcfBtn");
-  if (saveVcfBtn) saveVcfBtn.addEventListener("click", () => downloadVcf(true));
-
-  const downloadBothBtn = document.getElementById("downloadBothBtn");
-  if (downloadBothBtn) downloadBothBtn.addEventListener("click", downloadBoth);
-
-  const copyLinkBtn = document.getElementById("copyLinkBtn");
-  if (copyLinkBtn) {
-    copyLinkBtn.addEventListener("click", async () => {
-      const target = currentQrMode === "linkedin" ? PROFILE.linkedin : getSharePageUrl();
-      try {
-        await navigator.clipboard.writeText(target);
-        showToast("Link copied to clipboard!");
-      } catch {
-        showToast("Copy link from browser bar.");
-      }
+  if (saveVcfBtn) {
+    saveVcfBtn.addEventListener("click", () => {
+      const blob = new Blob([PROFILE.vcardText], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Christopher_Damian_Munene.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Contact card (.vcf) downloaded!");
     });
   }
 
-  const shareCardBtn = document.getElementById("shareCardBtn");
-  if (shareCardBtn) {
-    shareCardBtn.addEventListener("click", async () => {
-      const shareUrl = getSharePageUrl();
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: "Christopher Damian Munene | CV & Portfolio",
-            text: "IT & Information Security Professional — View CV & connect on LinkedIn.",
-            url: shareUrl
-          });
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
+  // =========================================
+  // DIRECT EMAIL CONTACT FORM (FORMSUBMIT AJAX)
+  // =========================================
+  const contactForm = document.getElementById("contactForm");
+  const sendMsgBtn = document.getElementById("sendMsgBtn");
+  const formStatus = document.getElementById("formStatus");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (sendMsgBtn) sendMsgBtn.disabled = true;
+      if (formStatus) {
+        formStatus.classList.remove("error");
+        formStatus.textContent = "[...] Transmitting message...";
+      }
+
+      const formData = new FormData(contactForm);
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/cdaymian@gmail.com", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData
+        });
+        const data = await res.json();
+        if (res.ok && (data.success === "true" || data.success === true)) {
+          if (formStatus) formStatus.textContent = "[OK] Message sent directly to cdaymian@gmail.com!";
+          contactForm.reset();
+          pingMetric("contact_submit");
+        } else {
+          throw new Error(data.message || "Submission failed");
         }
-      }
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        showToast("Share link copied to clipboard!");
       } catch {
-        showToast("Copy link from browser bar.");
+        if (formStatus) {
+          formStatus.classList.add("error");
+          formStatus.textContent = "[ERR] Could not send right now — please email cdaymian@gmail.com directly.";
+        }
+      } finally {
+        if (sendMsgBtn) sendMsgBtn.disabled = false;
       }
     });
   }
 
   // =========================================
-  // LIVE VISIT TRACKER
+  // SILENT BACKGROUND ANALYTICS (NO PUBLIC UI)
   // =========================================
-  const visitCountEl = document.getElementById("visitCount");
-  const visitBadgeEl = document.getElementById("visitBadge");
+  const isLive = window.location.protocol === "http:" || window.location.protocol === "https:";
+  const NAMESPACE = "chrisdamian-munene-consult";
 
-  async function trackVisit() {
-    if (!visitCountEl || !visitBadgeEl) return;
-    const isLive = window.location.protocol === "http:" || window.location.protocol === "https:";
-    const sessionKey = "munene_cv_visited";
-    const alreadyCounted = sessionStorage.getItem(sessionKey) === "1";
-    const endpoint = (!alreadyCounted && isLive)
-      ? "https://api.counterapi.dev/v1/chrisdamian-munene-consult/visits/up"
-      : "https://api.counterapi.dev/v1/chrisdamian-munene-consult/visits";
-
-    try {
-      const res = await fetch(endpoint, { method: "GET" });
-      if (!res.ok) throw new Error("Counter unavailable");
-      const data = await res.json();
-      if (typeof data.count === "number") {
-        visitCountEl.textContent = data.count.toLocaleString();
-        if (!alreadyCounted && isLive) sessionStorage.setItem(sessionKey, "1");
-      } else {
-        visitBadgeEl.style.display = "none";
-      }
-    } catch {
-      visitBadgeEl.style.display = "none";
-    }
+  function pingMetric(metric) {
+    if (!isLive) return;
+    fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${metric}/up`, { method: "GET" }).catch(() => {});
   }
 
-  trackVisit();
+  if (isLive && sessionStorage.getItem("munene_cv_visited") !== "1") {
+    sessionStorage.setItem("munene_cv_visited", "1");
+    pingMetric("visits");
+  }
+
+  document.querySelectorAll("[data-track]").forEach((el) => {
+    el.addEventListener("click", () => pingMetric(el.dataset.track));
+  });
 })();

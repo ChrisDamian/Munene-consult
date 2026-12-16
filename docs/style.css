@@ -54,7 +54,7 @@ body {
   width: 100%;
   height: 100%;
   z-index: 0;
-  opacity: 0.42;
+  opacity: 0.78;
   pointer-events: none;
 }
 
@@ -62,7 +62,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(4, 8, 14, 0.55) 0%, rgba(4, 8, 14, 0.88) 100%);
+  background: radial-gradient(ellipse at 35% 50%, rgba(4, 8, 14, 0.72) 0%, rgba(4, 8, 14, 0.35) 100%);
   pointer-events: none;
 }
 
@@ -623,87 +623,147 @@ body {
   margin-top: 0.45rem;
 }
 
-/* QR Share Section */
-.qr-section {
+/* Interactive Terminal Shell */
+.shell-output {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--text-main);
+  max-height: 220px;
+  overflow-y: auto;
   display: grid;
-  grid-template-columns: 230px 1fr;
-  gap: 1.5rem;
-  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
 }
 
-.qr-box-wrap {
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 0.9rem 0.9rem 0.65rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.qr-canvas {
-  width: 196px;
-  height: 196px;
-}
-
-.qr-canvas img,
-.qr-canvas canvas {
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-}
-
-.qr-caption {
-  margin-top: 0.5rem;
-  font-family: var(--mono);
-  font-size: 0.64rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.qr-controls h3 {
-  font-family: var(--mono);
-  font-size: 1.05rem;
-  color: #ffffff;
-}
-
-.qr-controls p {
-  font-size: 0.86rem;
+.shell-hint {
   color: var(--text-muted);
-  margin-top: 0.3rem;
 }
 
-.qr-modes {
-  display: inline-flex;
-  gap: 0.35rem;
-  padding: 0.25rem;
-  margin: 0.9rem 0;
-  border-radius: 8px;
+.shell-hint code {
+  color: var(--term-green);
+}
+
+.shell-entry {
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid var(--term-cyan);
+  white-space: pre-wrap;
+}
+
+.shell-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.shell-chip {
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 5px;
   background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--term-cyan);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.shell-chip:hover {
+  border-color: var(--term-green);
+  color: var(--term-green);
+}
+
+.shell-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 7px;
+  background: #060a10;
   border: 1px solid var(--border);
 }
 
-.qr-mode-btn {
-  padding: 0.4rem 0.8rem;
-  border-radius: 6px;
-  border: none;
+.shell-input-row:focus-within {
+  border-color: var(--term-green);
+}
+
+.shell-input-row input {
+  flex: 1;
+  min-width: 0;
   background: transparent;
-  color: var(--text-muted);
+  border: none;
+  outline: none;
+  color: #ffffff;
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.84rem;
+}
+
+/* Contact Form */
+.contact-intro {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--term-green);
   font-weight: 600;
-  cursor: pointer;
 }
 
-.qr-mode-btn.active {
-  background: var(--term-green);
-  color: #041008;
-  font-weight: 700;
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 7px;
+  background: #060a10;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s ease;
 }
 
-.qr-btn-grid {
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--term-green);
+}
+
+.form-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 1rem;
+}
+
+.form-status {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--term-green);
+}
+
+.form-status.error {
+  color: #f87171;
 }
 
 /* References */
@@ -831,13 +891,9 @@ body {
   .skills-grid,
   .edu-grid,
   .projects-layout,
-  .qr-section,
+  .form-row-2,
   .refs-grid {
     grid-template-columns: 1fr;
-  }
-
-  .qr-box-wrap {
-    margin: 0 auto;
   }
 
   .identity-text h1 {
