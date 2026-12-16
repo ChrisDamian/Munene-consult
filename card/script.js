@@ -181,58 +181,137 @@
   }
 
   // Download QR as PNG with clean white border
+  function buildQrCanvas() {
+    const canvas = qrContainer.querySelector("canvas");
+    const img = qrContainer.querySelector("img");
+    const source = canvas || img;
+    if (!source) return null;
+
+    const pad = 24;
+    const out = document.createElement("canvas");
+    out.width = 196 + pad * 2;
+    out.height = 196 + pad * 2 + 24;
+    const ctx = out.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.drawImage(source, pad, pad, 196, 196);
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 11px monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("CHRISTOPHER D. MUNENE · MCD CLOUD", out.width / 2, out.height - 12);
+    return out;
+  }
+
+  function downloadQrPng(showNotice = true) {
+    const out = buildQrCanvas();
+    if (!out) {
+      if (showNotice) showToast("QR code is still loading.");
+      return false;
+    }
+    const link = document.createElement("a");
+    link.download = `christopher-munene-${currentQrMode}-qr.png`;
+    link.href = out.toDataURL("image/png");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    if (showNotice) showToast("QR Pass PNG downloaded!");
+    return true;
+  }
+
+  function downloadVcf(showNotice = true) {
+    const blob = new Blob([PROFILE.vcardText], { type: "text/vcard;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Christopher_Damian_Munene.vcf";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    if (showNotice) showToast("Contact card (.vcf) downloaded!");
+  }
+
+  function downloadBoth() {
+    const ok = downloadQrPng(false);
+    setTimeout(() => {
+      downloadVcf(false);
+      showToast(ok ? "Downloaded QR PNG + vCard (.vcf)!" : "Downloaded vCard (.vcf)!");
+    }, 180);
+  }
+
   const downloadQrBtn = document.getElementById("downloadQrBtn");
-  if (downloadQrBtn) {
-    downloadQrBtn.addEventListener("click", () => {
-      const canvas = qrContainer.querySelector("canvas");
-      const img = qrContainer.querySelector("img");
-      const source = canvas || img;
-      if (!source) {
-        showToast("QR code is still loading.");
-        return;
+  if (downloadQrBtn) downloadQrBtn.addEventListener("click", () => downloadQrPng(true));
+
+  ["saveVcfBtn", "connectDownloadVcfBtn"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", () => downloadVcf(true));
+  });
+
+  ["downloadBothBtn", "connectDownloadBothBtn"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", downloadBoth);
+  });
+
+  // Web Share API (with clipboard fallback)
+  const shareCardBtn = document.getElementById("shareCardBtn");
+  if (shareCardBtn) {
+    shareCardBtn.addEventListener("click", async () => {
+      const shareUrl = getSharePageUrl();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Christopher D. Munene | MCD Cloud Infrastructure",
+            text: "Connect with Christopher Damian Munene — Principal Cloud & Security Architect.",
+            url: shareUrl
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
       }
-
-      const pad = 24;
-      const out = document.createElement("canvas");
-      out.width = 196 + pad * 2;
-      out.height = 196 + pad * 2 + 24;
-      const ctx = out.getContext("2d");
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, out.width, out.height);
-      ctx.drawImage(source, pad, pad, 196, 196);
-
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "bold 11px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("CHRISTOPHER D. MUNENE · MCD CLOUD", out.width / 2, out.height - 12);
-
-      const link = document.createElement("a");
-      link.download = `christopher-munene-${currentQrMode}-qr.png`;
-      link.href = out.toDataURL("image/png");
-      link.click();
-      showToast("QR Pass PNG downloaded!");
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("Share link copied to clipboard!");
+      } catch {
+        showToast("Copy link from the browser address bar.");
+      }
     });
   }
 
   // =========================================
-  // SAVE CONTACT (.VCF)
+  // LIVE VISIT TRACKER (CounterAPI + Session Guard)
   // =========================================
-  const saveVcfBtn = document.getElementById("saveVcfBtn");
-  if (saveVcfBtn) {
-    saveVcfBtn.addEventListener("click", () => {
-      const blob = new Blob([PROFILE.vcardText], { type: "text/vcard;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Christopher_Damian_Munene.vcf";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Contact card (.vcf) downloaded!");
-    });
+  const visitCountEl = document.getElementById("visitCount");
+  const visitBadgeEl = document.getElementById("visitBadge");
+
+  async function trackVisit() {
+    if (!visitCountEl || !visitBadgeEl) return;
+    // Only count live http(s) visits, or read count locally
+    const isLive = window.location.protocol === "http:" || window.location.protocol === "https:";
+    const sessionKey = "mcd_card_visited";
+    const alreadyCounted = sessionStorage.getItem(sessionKey) === "1";
+    const endpoint = (!alreadyCounted && isLive)
+      ? "https://api.counterapi.dev/v1/chrisdamian-munene-consult/visits/up"
+      : "https://api.counterapi.dev/v1/chrisdamian-munene-consult/visits";
+
+    try {
+      const res = await fetch(endpoint, { method: "GET" });
+      if (!res.ok) throw new Error("Counter unavailable");
+      const data = await res.json();
+      if (typeof data.count === "number") {
+        visitCountEl.textContent = data.count.toLocaleString();
+        if (!alreadyCounted && isLive) sessionStorage.setItem(sessionKey, "1");
+      } else {
+        visitBadgeEl.style.display = "none";
+      }
+    } catch {
+      visitBadgeEl.style.display = "none";
+    }
   }
+
+  trackVisit();
 
   // =========================================
   // CV TAB NAVIGATION

@@ -181,9 +181,17 @@
             </div>
 
             <div class="qr-actions">
-              <button type="button" class="action-btn action-btn--primary" id="copyLinkBtn">
+              <button type="button" class="action-btn action-btn--primary" id="downloadBothBtn" title="Download both QR PNG and vCard .vcf">
+                <i class="fa-solid fa-box-archive"></i>
+                <span>Download QR + vCard</span>
+              </button>
+              <button type="button" class="action-btn action-btn--secondary" id="shareCardBtn" title="Share link or QR">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Share</span>
+              </button>
+              <button type="button" class="action-btn action-btn--secondary" id="copyLinkBtn">
                 <i class="fa-regular fa-copy"></i>
-                <span id="copyLinkText">Copy Share Link</span>
+                <span id="copyLinkText">Copy Link</span>
               </button>
               <button type="button" class="action-btn action-btn--secondary" id="downloadQrBtn">
                 <i class="fa-solid fa-download"></i>
@@ -473,12 +481,36 @@
             </div>
             <i class="fa-solid fa-rotate tile-arrow"></i>
           </button>
+
+          <button type="button" class="connect-tile" id="connectDownloadVcfBtn">
+            <div class="tile-icon phone"><i class="fa-solid fa-address-card"></i></div>
+            <div>
+              <span class="tile-label">Contact File</span>
+              <span class="tile-value">Download vCard (.vcf)</span>
+            </div>
+            <i class="fa-solid fa-download tile-arrow"></i>
+          </button>
+
+          <button type="button" class="connect-tile" id="connectDownloadBothBtn">
+            <div class="tile-icon qr"><i class="fa-solid fa-box-archive"></i></div>
+            <div>
+              <span class="tile-label">Forum Share Kit</span>
+              <span class="tile-value">Download QR PNG + vCard</span>
+            </div>
+            <i class="fa-solid fa-download tile-arrow"></i>
+          </button>
         </div>
       </div>
 
       <footer class="cv-footer">
         <span>© <span id="yearNow"></span> MCD Cloud Infrastructure · Nairobi, Kenya</span>
-        <span>Sovereign by Design</span>
+        <div class="footer-right">
+          <span class="visit-badge" id="visitBadge" title="Live visit counter">
+            <i class="fa-solid fa-chart-line"></i>
+            <span id="visitCount">—</span> visits
+          </span>
+          <span>Sovereign by Design</span>
+        </div>
       </footer>
     </section>
   </main>
