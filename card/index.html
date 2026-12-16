@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christopher D. Munene | Terminal CV &amp; Portfolio</title>
-  <meta name="description" content="Christopher Damian Munene — IT & Information Security Professional. BSc Information Security & Forensics. Terminal-style CV & portfolio." />
-  <meta property="og:title" content="Christopher D. Munene | Terminal CV &amp; Portfolio" />
+  <title>Christopher Damian Munene | Terminal CV</title>
+  <meta name="description" content="Christopher Damian Munene — IT & Information Security Professional. BSc Information Security & Forensics. Interactive Terminal CV & Portfolio." />
+  <meta property="og:title" content="Christopher Damian Munene | Terminal CV" />
   <meta property="og:description" content="IT & Information Security Professional · Vulnerability Assessment, Cloud Security (Azure/OCI), ICT Systems Support." />
   <meta property="og:type" content="profile" />
 
@@ -17,371 +17,367 @@
 </head>
 <body>
 
-  <!-- TERMINAL HERO HEADER WITH CLASSIC MATRIX NUMBERS RAIN (HEADER ONLY) -->
-  <header class="terminal-header" id="top">
-    <canvas id="matrixHeaderCanvas" class="matrix-canvas" aria-hidden="true"></canvas>
-    <div class="header-scrim" aria-hidden="true"></div>
-
-    <!-- Top Terminal Window Bar -->
-    <div class="term-topbar">
-      <div class="term-dots" aria-hidden="true">
+  <div class="terminal-window">
+    <!-- TOP WINDOW CHROME -->
+    <div class="window-bar">
+      <div class="window-dots" aria-hidden="true">
         <span class="dot red"></span>
         <span class="dot yellow"></span>
         <span class="dot green"></span>
       </div>
-      <div class="term-path">chris@munene-cv:~ — bash — 80x24</div>
-      <div class="term-top-actions">
-        <a href="#contact" class="term-btn">
+      <div class="window-title">chris@munene-cv: ~/portfolio (bash)</div>
+      <div class="window-actions">
+        <a href="#contact" class="win-btn">
           <i class="fa-solid fa-envelope"></i> <span>Contact</span>
         </a>
-        <a href="assets/CV_26.pdf" download="Christopher_Damian_Munene_CV.pdf" class="term-btn term-btn--accent" data-track="cv_download">
+        <a href="assets/CV_26.pdf" download="Christopher_Damian_Munene_CV.pdf" class="win-btn win-btn--accent" data-track="cv_download">
           <i class="fa-solid fa-file-arrow-down"></i> <span>CV.pdf</span>
         </a>
       </div>
     </div>
 
-    <!-- Header Identity Content -->
-    <div class="header-content">
-      <div class="avatar-frame">
-        <img src="assets/christopher-portrait.jpg" alt="Christopher Damian Munene" class="avatar-img" />
-      </div>
+    <!-- HERO HEADER WITH MATRIX NUMBERS RAIN (HEADER ONLY) -->
+    <header class="matrix-header" id="top">
+      <canvas id="matrixHeaderCanvas" class="matrix-canvas" aria-hidden="true"></canvas>
+      <div class="header-overlay" aria-hidden="true"></div>
 
-      <div class="identity-text">
-        <div class="cmd-line">
-          <span class="prompt">chris@sec:~$</span> <span class="cmd">whoami --verbose</span><span class="cursor">_</span>
+      <div class="hero-inner">
+        <div class="hero-avatar-wrap">
+          <img src="assets/profile.jpg" alt="Christopher Damian Munene" class="hero-avatar" />
         </div>
-        <h1>CHRISTOPHER DAMIAN MUNENE</h1>
-        <p class="subtitle">IT &amp; Information Security Professional · BSc Information Security &amp; Forensics</p>
-        <p class="meta-line">
-          <span><i class="fa-solid fa-location-dot"></i> Nairobi, Kenya</span>
-          <span>·</span>
-          <a href="tel:+254768698896"><i class="fa-solid fa-phone"></i> +254 768 698896</a>
-          <span>·</span>
-          <a href="mailto:cdaymian@gmail.com"><i class="fa-solid fa-envelope"></i> cdaymian@gmail.com</a>
-        </p>
 
-        <div class="header-cta-row">
-          <a href="https://linkedin.com/in/christopher-d-munene-116680303" target="_blank" rel="noreferrer" class="cta-btn cta-btn--linkedin" data-track="linkedin_click">
-            <i class="fa-brands fa-linkedin"></i> LinkedIn Profile
-          </a>
-          <a href="https://credly.com/users/christopher-damian-munene" target="_blank" rel="noreferrer" class="cta-btn cta-btn--ghost" data-track="credly_click">
-            <i class="fa-solid fa-award"></i> Credly Badges
-          </a>
-          <a href="https://github.com/ChrisDamian" target="_blank" rel="noreferrer" class="cta-btn cta-btn--ghost" data-track="github_click">
-            <i class="fa-brands fa-github"></i> GitHub
-          </a>
-          <button type="button" class="cta-btn cta-btn--green" id="saveVcfBtn" data-track="vcard_download">
-            <i class="fa-solid fa-address-card"></i> Save Contact (.vcf)
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quick Jump Command Nav -->
-    <nav class="cmd-nav" aria-label="CV Sections">
-      <a href="#summary">./summary</a>
-      <a href="#skills">./skills</a>
-      <a href="#experience">./experience</a>
-      <a href="#education">./education</a>
-      <a href="#certifications">./certs</a>
-      <a href="#projects">./projects</a>
-      <a href="#references">./references</a>
-      <a href="#contact">./contact</a>
-    </nav>
-  </header>
-
-  <!-- MAIN TERMINAL CV BODY -->
-  <main class="cv-container">
-
-    <!-- INTERACTIVE TERMINAL SHELL (INSPIRED BY TERMINAL-STYLE CV) -->
-    <section class="term-block term-shell-block" aria-label="Interactive Terminal Shell">
-      <div class="block-head">
-        <span class="prompt">$</span> <span class="cmd">./interactive_shell --help</span>
-      </div>
-      <div class="block-body">
-        <div class="shell-output" id="shellOutput">
-          <p class="shell-hint">Type a command (<code>help</code>, <code>whoami</code>, <code>skills</code>, <code>experience</code>, <code>certs</code>, <code>contact</code>, <code>clear</code>) or click a shortcut below:</p>
-        </div>
-        <div class="shell-chips" aria-label="Quick terminal commands">
-          <button type="button" class="shell-chip" data-cmd="help">help</button>
-          <button type="button" class="shell-chip" data-cmd="whoami">whoami</button>
-          <button type="button" class="shell-chip" data-cmd="skills">skills</button>
-          <button type="button" class="shell-chip" data-cmd="experience">experience</button>
-          <button type="button" class="shell-chip" data-cmd="certs">certs</button>
-          <button type="button" class="shell-chip" data-cmd="contact">contact</button>
-          <button type="button" class="shell-chip" data-cmd="clear">clear</button>
-        </div>
-        <form class="shell-input-row" id="shellForm" autocomplete="off">
-          <label for="shellInput" class="prompt">chris@munene-cv:~$</label>
-          <input type="text" id="shellInput" placeholder="type 'help' and press Enter..." spellcheck="false" />
-        </form>
-      </div>
-    </section>
-
-    <!-- 01. PROFESSIONAL SUMMARY -->
-    <section id="summary" class="term-block">
-      <div class="block-head">
-        <span class="prompt">$</span> <span class="cmd">cat professional_summary.txt</span>
-      </div>
-      <div class="block-body">
-        <p class="summary-text">
-          IT and Information Security professional with a <strong>BSc in Information Security and Forensics (Second Class Honours Upper Division)</strong> and hands-on experience across government, diplomatic, and utility environments. Skilled in vulnerability assessment, ICT systems support, network and endpoint troubleshooting, and clear technical documentation. Currently expanding into cloud security and AI-driven operations through active Microsoft, Oracle, and IBM certification pathways.
-        </p>
-      </div>
-    </section>
-
-    <!-- 02. CORE SKILLS -->
-    <section id="skills" class="term-block">
-      <div class="block-head">
-        <span class="prompt">$</span> <span class="cmd">ls -la ./core_skills</span>
-      </div>
-      <div class="block-body skills-grid">
-        <div class="skill-card">
-          <h3><i class="fa-solid fa-shield-halved"></i> IT &amp; Security</h3>
-          <div class="tag-list">
-            <span>Vulnerability Assessment</span>
-            <span>ICT Systems Security</span>
-            <span>Network &amp; Endpoint Support</span>
-            <span>Incident Response Fundamentals</span>
-            <span>Cloud Security (Azure / OCI)</span>
-            <span>System Administration</span>
+        <div class="hero-info">
+          <div class="hero-prompt">
+            <span class="p-user">chris@sec</span><span class="p-sep">:</span><span class="p-dir">~</span><span class="p-sym">$</span>
+            <span class="p-cmd">whoami --full</span><span class="cursor">█</span>
           </div>
-        </div>
-        <div class="skill-card">
-          <h3><i class="fa-solid fa-terminal"></i> Technical</h3>
-          <div class="tag-list">
-            <span>Windows Support</span>
-            <span>SQL</span>
-            <span>Python</span>
-            <span>LAMP Stack</span>
-            <span>AI-Assisted Documentation</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3><i class="fa-solid fa-users-gear"></i> Professional</h3>
-          <div class="tag-list">
-            <span>Confidential Data Handling</span>
-            <span>Stakeholder Communication</span>
-            <span>Technical Reporting</span>
-            <span>Cross-Team Coordination</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. EXPERIENCE -->
-    <section id="experience" class="term-block">
-      <div class="block-head">
-        <span class="prompt">$</span> <span class="cmd">cat experience.log --reverse</span>
-      </div>
-      <div class="block-body timeline">
-
-        <article class="exp-item">
-          <div class="exp-top">
-            <div>
-              <h3>Consultant — VAPT Engagement</h3>
-              <p class="exp-org">University of Nairobi Enterprise Services (UNES)</p>
-            </div>
-            <span class="exp-date">July 2026 – Present</span>
-          </div>
-          <ul>
-            <li>Contracted as a technical consultant on a scoped vulnerability assessment and penetration testing engagement covering network perimeter, web/API, mobile, cloud, database, and physical-security surfaces.</li>
-            <li>Developing methodology and tooling documentation (<strong>OpenVAS</strong>, <strong>Metasploit</strong>) used by the assessment team across the engagement.</li>
-          </ul>
-        </article>
-
-        <article class="exp-item">
-          <div class="exp-top">
-            <div>
-              <h3>ICT Support, Documentation &amp; Operations — Africa Forward Summit</h3>
-              <p class="exp-org">Ministry of Foreign &amp; Diaspora Affairs</p>
-            </div>
-            <span class="exp-date">April 2026</span>
-          </div>
-          <ul>
-            <li>Delivered ICT troubleshooting and systems support during preparation and live execution of a two-country diplomatic summit hosted in Nairobi.</li>
-            <li>Maintained material and data integrity under strict confidentiality protocols across multiple government and international entities.</li>
-          </ul>
-        </article>
-
-        <article class="exp-item">
-          <div class="exp-top">
-            <div>
-              <h3>Information Technology Support Attaché</h3>
-              <p class="exp-org">Ministry of Foreign Affairs, State Department</p>
-            </div>
-            <span class="exp-date">Jan – May 2026</span>
-          </div>
-          <ul>
-            <li>Supported secure ICT operations in a diplomatic environment, including workstation deployment, software support, and secure communications handling.</li>
-            <li>Implemented standardized security configuration checklists to ensure all deployed hardware met Ministry compliance requirements.</li>
-          </ul>
-        </article>
-
-        <article class="exp-item">
-          <div class="exp-top">
-            <div>
-              <h3>Information Technology Support Attaché</h3>
-              <p class="exp-org">Kenya Power &amp; Lighting Company (KPLC)</p>
-            </div>
-            <span class="exp-date">Jan – Apr 2023</span>
-          </div>
-          <ul>
-            <li>Supported ICT service delivery and network troubleshooting for a national utility provider's business and operational teams.</li>
-            <li>Helped maintain network reliability for essential-service departments by identifying hardware issues before they caused outages.</li>
-          </ul>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- 04. EDUCATION -->
-    <section id="education" class="term-block">
-      <div class="block-head">
-        <span class="prompt">$</span> <span class="cmd">cat education.txt</span>
-      </div>
-      <div class="block-body edu-grid">
-        <div class="edu-card">
-          <span class="edu-year">2026</span>
-          <h3>BSc Information Security and Forensics</h3>
-          <p class="edu-honours">Second Class Honours Upper Division</p>
-          <p class="edu-school">KCA University, Nairobi</p>
-        </div>
-        <div class="edu-card">
-          <span class="edu-year">2023</span>
-          <h3>Diploma in Business and Information Technology</h3>
-          <p class="edu-honours">Credit</p>
-          <p class="edu-school">KCA University, Nairobi</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. CERTIFICATIONS -->
-    <section id="certifications" class="term-block">
-      <div class="block-head">
-        <span class="prompt">$</span> <span class="cmd">gpg --list-keys ./certifications</span>
-      </div>
-      <div class="block-body">
-        <div class="cert-group">
-          <h3 class="cert-label earned"><i class="fa-solid fa-circle-check"></i> Earned</h3>
-          <ul class="cert-list">
-            <li><strong>IBM SkillsBuild Cybersecurity Certificate</strong> (2026) — Vulnerability Management, System &amp; Network Security, Cloud Security, Security Operations &amp; Management, GRC &amp; Data Privacy, Incident Response &amp; Systems Forensics</li>
-            <li><strong>Oracle AI Vector Search Certified Professional</strong> (2025)</li>
-            <li><strong>Oracle Cloud Infrastructure Foundations &amp; AI Foundations Associate</strong> (2025)</li>
-            <li><strong>Microsoft Certified: Azure AI Fundamentals</strong> (2024)</li>
-            <li><strong>Penetration Testing Certificate</strong> — Strathmore University iLabAfrica (2024)</li>
-          </ul>
-        </div>
-
-        <div class="cert-group">
-          <h3 class="cert-label progress"><i class="fa-solid fa-spinner"></i> In Progress</h3>
-          <ul class="cert-list">
-            <li><strong>Microsoft Certified: Cybersecurity Architect Expert</strong> (exam scheduled Sept 2026)</li>
-            <li><strong>Microsoft Certified: Fabric Data Engineer Associate</strong> (exam scheduled Sept 2026)</li>
-          </ul>
-        </div>
-
-        <div class="cert-verify">
-          <a href="https://credly.com/users/christopher-damian-munene" target="_blank" rel="noreferrer" class="cta-btn cta-btn--ghost" data-track="credly_click">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> Verify Badges on Credly
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06. PROJECTS -->
-    <section id="projects" class="term-block">
-      <div class="block-head">
-        <span class="prompt">$</span> <span class="cmd">ls -1 ./projects</span>
-      </div>
-      <div class="block-body projects-layout">
-        <div class="projects-list">
-          <article class="project-card">
-            <h3><i class="fa-solid fa-ticket"></i> Helpdesk System (LAMP Stack)</h3>
-            <p>Built a full-stack helpdesk platform; used generative AI to translate backend logic into readable documentation for non-technical staff.</p>
-            <div class="tag-list"><span>PHP</span><span>MySQL</span><span>LAMP</span><span>Generative AI</span></div>
-          </article>
-          <article class="project-card">
-            <h3><i class="fa-solid fa-car-side"></i> AWS DeepRacer Simulation</h3>
-            <p>Built Python-based reinforcement learning models for autonomous racing simulations using AWS SageMaker concepts.</p>
-            <div class="tag-list"><span>Python</span><span>AWS SageMaker</span><span>Reinforcement Learning</span></div>
-          </article>
-        </div>
-        <div class="project-photo">
-          <img src="assets/christopher-presenting.jpg" alt="Christopher presenting technical architecture" />
-          <span>Technical presentation &amp; systems documentation</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07. REFERENCES -->
-    <section id="references" class="term-block">
-      <div class="block-head">
-        <span class="prompt">$</span> <span class="cmd">cat references.txt</span>
-      </div>
-      <div class="block-body refs-grid">
-        <div class="ref-card">
-          <h3>Mr. Henry Wanyonyi</h3>
-          <p>Director ICT, Ministry of Foreign and Diaspora Affairs</p>
-          <a href="tel:+254722755383"><i class="fa-solid fa-phone"></i> +254 722 755383</a>
-        </div>
-        <div class="ref-card">
-          <h3>Mr. Isaac Mbela</h3>
-          <p>Principal ICT Officer, Ministry of Foreign and Diaspora Affairs</p>
-          <a href="tel:+254720666695"><i class="fa-solid fa-phone"></i> +254 720 666695</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 08. DIRECT CONTACT FORM (SENDS DIRECTLY TO EMAIL) -->
-    <section id="contact" class="term-block">
-      <div class="block-head">
-        <span class="prompt">$</span> <span class="cmd">./send_message --to cdaymian@gmail.com</span>
-      </div>
-      <div class="block-body">
-        <p class="contact-intro">Have a role, VAPT engagement, or networking inquiry? Fill out the form below to send a message directly to my inbox.</p>
-        <form id="contactForm" class="contact-form">
-          <input type="hidden" name="_subject" value="New Message from Terminal CV Portfolio" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-
-          <div class="form-row-2">
-            <div class="form-field">
-              <label for="senderName">Name *</label>
-              <input type="text" id="senderName" name="name" required placeholder="Jane Doe" />
-            </div>
-            <div class="form-field">
-              <label for="senderEmail">Email *</label>
-              <input type="email" id="senderEmail" name="email" required placeholder="jane@company.com" />
-            </div>
+          <h1>CHRISTOPHER DAMIAN MUNENE</h1>
+          <p class="hero-role">IT &amp; Information Security Professional · BSc Information Security &amp; Forensics</p>
+          <div class="hero-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Nairobi, Kenya</span>
+            <a href="tel:+254768698896"><i class="fa-solid fa-phone"></i> +254 768 698896</a>
+            <a href="mailto:cdaymian@gmail.com"><i class="fa-solid fa-envelope"></i> cdaymian@gmail.com</a>
           </div>
 
-          <div class="form-field">
-            <label for="senderOrg">Organization / Role (Optional)</label>
-            <input type="text" id="senderOrg" name="organization" placeholder="Company or Forum Name" />
-          </div>
-
-          <div class="form-field">
-            <label for="senderMessage">Message *</label>
-            <textarea id="senderMessage" name="message" rows="4" required placeholder="Write your message here..."></textarea>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="cta-btn cta-btn--green" id="sendMsgBtn">
-              <i class="fa-solid fa-paper-plane"></i> Send Message
+          <div class="hero-links">
+            <a href="https://linkedin.com/in/christopher-d-munene-116680303" target="_blank" rel="noreferrer" class="btn btn--linkedin" data-track="linkedin_click">
+              <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://credly.com/users/christopher-damian-munene" target="_blank" rel="noreferrer" class="btn btn--ghost" data-track="credly_click">
+              <i class="fa-solid fa-award"></i> Credly
+            </a>
+            <a href="https://github.com/ChrisDamian" target="_blank" rel="noreferrer" class="btn btn--ghost" data-track="github_click">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <button type="button" class="btn btn--green" id="saveVcfBtn" data-track="vcard_download">
+              <i class="fa-solid fa-address-card"></i> Save Contact (.vcf)
             </button>
-            <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
           </div>
-        </form>
+        </div>
       </div>
-    </section>
 
-  </main>
+      <nav class="cmd-nav" aria-label="Terminal Navigation">
+        <a href="#summary">./summary</a>
+        <a href="#skills">./skills</a>
+        <a href="#experience">./experience</a>
+        <a href="#education">./education</a>
+        <a href="#certifications">./certs</a>
+        <a href="#projects">./projects</a>
+        <a href="#references">./references</a>
+        <a href="#contact">./contact</a>
+      </nav>
+    </header>
 
-  <footer class="term-footer">
-    <span>© <span id="yearNow"></span> Christopher Damian Munene · Nairobi, Kenya</span>
-    <span>Built for GitHub Pages</span>
-  </footer>
+    <!-- TERMINAL BODY -->
+    <main class="terminal-body">
+
+      <!-- INTERACTIVE SHELL -->
+      <section class="shell-box" aria-label="Interactive Terminal">
+        <div class="shell-log" id="shellOutput">
+          <div class="shell-welcome">
+            Welcome to <strong>munene-cv v2.0</strong>. Type <code>help</code> (press <code>Tab</code> to autocomplete, <code>↑/↓</code> for history) or click a command:
+          </div>
+        </div>
+        <div class="shell-shortcuts">
+          <button type="button" class="chip" data-cmd="help">help</button>
+          <button type="button" class="chip" data-cmd="whoami">whoami</button>
+          <button type="button" class="chip" data-cmd="skills">skills</button>
+          <button type="button" class="chip" data-cmd="experience">experience</button>
+          <button type="button" class="chip" data-cmd="certs">certs</button>
+          <button type="button" class="chip" data-cmd="contact">contact</button>
+          <button type="button" class="chip" data-cmd="clear">clear</button>
+        </div>
+        <form class="shell-prompt-line" id="shellForm" autocomplete="off">
+          <label for="shellInput" class="p-label">
+            <span class="p-user">visitor@munene-cv</span><span class="p-sep">:</span><span class="p-dir">~</span><span class="p-sym">$</span>
+          </label>
+          <input type="text" id="shellInput" placeholder="enter command (e.g. help, experience, certs)..." spellcheck="false" />
+        </form>
+      </section>
+
+      <!-- 01. PROFESSIONAL SUMMARY -->
+      <section id="summary" class="cv-section">
+        <div class="sec-cmd">
+          <span class="p-sym">$</span> cat <span class="sec-file">professional_summary.txt</span>
+        </div>
+        <div class="sec-out">
+          <p class="summary-copy">
+            IT and Information Security professional with a <strong>BSc in Information Security and Forensics (Second Class Honours Upper Division)</strong> and hands-on experience across government, diplomatic, and utility environments. Skilled in vulnerability assessment, ICT systems support, network and endpoint troubleshooting, and clear technical documentation. Currently expanding into cloud security and AI-driven operations through active Microsoft, Oracle, and IBM certification pathways.
+          </p>
+        </div>
+      </section>
+
+      <!-- 02. CORE SKILLS -->
+      <section id="skills" class="cv-section">
+        <div class="sec-cmd">
+          <span class="p-sym">$</span> tree <span class="sec-file">./core_skills</span>
+        </div>
+        <div class="sec-out tree-list">
+          <div class="tree-group">
+            <div class="tree-branch">├── <span class="branch-name">IT_&_Security/</span></div>
+            <div class="tree-tags">
+              <span>Vulnerability Assessment</span>
+              <span>ICT Systems Security</span>
+              <span>Network &amp; Endpoint Support</span>
+              <span>Incident Response Fundamentals</span>
+              <span>Cloud Security (Azure / OCI)</span>
+              <span>System Administration</span>
+            </div>
+          </div>
+          <div class="tree-group">
+            <div class="tree-branch">├── <span class="branch-name">Technical/</span></div>
+            <div class="tree-tags">
+              <span>Windows Support</span>
+              <span>SQL</span>
+              <span>Python</span>
+              <span>LAMP Stack</span>
+              <span>AI-Assisted Documentation</span>
+            </div>
+          </div>
+          <div class="tree-group">
+            <div class="tree-branch">└── <span class="branch-name">Professional/</span></div>
+            <div class="tree-tags">
+              <span>Confidential Data Handling</span>
+              <span>Stakeholder Communication</span>
+              <span>Technical Reporting</span>
+              <span>Cross-Team Coordination</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. EXPERIENCE -->
+      <section id="experience" class="cv-section">
+        <div class="sec-cmd">
+          <span class="p-sym">$</span> cat <span class="sec-file">experience.log</span> --reverse
+        </div>
+        <div class="sec-out log-entries">
+          <article class="log-entry">
+            <div class="log-head">
+              <div>
+                <h3>Consultant — VAPT Engagement</h3>
+                <span class="log-org">University of Nairobi Enterprise Services (UNES)</span>
+              </div>
+              <span class="log-date">July 2026 – Present</span>
+            </div>
+            <ul>
+              <li>Contracted as a technical consultant on a scoped vulnerability assessment and penetration testing engagement covering network perimeter, web/API, mobile, cloud, database, and physical-security surfaces.</li>
+              <li>Developing methodology and tooling documentation (<strong>OpenVAS</strong>, <strong>Metasploit</strong>) used by the assessment team across the engagement.</li>
+            </ul>
+          </article>
+
+          <article class="log-entry">
+            <div class="log-head">
+              <div>
+                <h3>ICT Support, Documentation &amp; Operations — Africa Forward Summit</h3>
+                <span class="log-org">Ministry of Foreign &amp; Diaspora Affairs</span>
+              </div>
+              <span class="log-date">April 2026</span>
+            </div>
+            <ul>
+              <li>Delivered ICT troubleshooting and systems support during preparation and live execution of a two-country diplomatic summit hosted in Nairobi.</li>
+              <li>Maintained material and data integrity under strict confidentiality protocols across multiple government and international entities.</li>
+            </ul>
+          </article>
+
+          <article class="log-entry">
+            <div class="log-head">
+              <div>
+                <h3>Information Technology Support Attaché</h3>
+                <span class="log-org">Ministry of Foreign Affairs, State Department</span>
+              </div>
+              <span class="log-date">Jan – May 2026</span>
+            </div>
+            <ul>
+              <li>Supported secure ICT operations in a diplomatic environment, including workstation deployment, software support, and secure communications handling.</li>
+              <li>Implemented standardized security configuration checklists to ensure all deployed hardware met Ministry compliance requirements.</li>
+            </ul>
+          </article>
+
+          <article class="log-entry">
+            <div class="log-head">
+              <div>
+                <h3>Information Technology Support Attaché</h3>
+                <span class="log-org">Kenya Power &amp; Lighting Company (KPLC)</span>
+              </div>
+              <span class="log-date">Jan – Apr 2023</span>
+            </div>
+            <ul>
+              <li>Supported ICT service delivery and network troubleshooting for a national utility provider's business and operational teams.</li>
+              <li>Helped maintain network reliability for essential-service departments by identifying hardware issues before they caused outages.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04. EDUCATION -->
+      <section id="education" class="cv-section">
+        <div class="sec-cmd">
+          <span class="p-sym">$</span> cat <span class="sec-file">education.txt</span>
+        </div>
+        <div class="sec-out two-col">
+          <div class="sub-box">
+            <span class="badge-year">2026</span>
+            <h3>BSc Information Security and Forensics</h3>
+            <p class="accent-sub">Second Class Honours Upper Division</p>
+            <p class="muted-sub">KCA University, Nairobi</p>
+          </div>
+          <div class="sub-box">
+            <span class="badge-year">2023</span>
+            <h3>Diploma in Business and Information Technology</h3>
+            <p class="accent-sub">Credit</p>
+            <p class="muted-sub">KCA University, Nairobi</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. CERTIFICATIONS -->
+      <section id="certifications" class="cv-section">
+        <div class="sec-cmd">
+          <span class="p-sym">$</span> gpg --list-keys <span class="sec-file">./certifications</span>
+        </div>
+        <div class="sec-out">
+          <div class="cert-block">
+            <h3 class="status-ok"><i class="fa-solid fa-circle-check"></i> [EARNED]</h3>
+            <ul class="term-ul">
+              <li><strong>IBM SkillsBuild Cybersecurity Certificate</strong> (2026) — Vulnerability Management, System &amp; Network Security, Cloud Security, Security Operations &amp; Management, GRC &amp; Data Privacy, Incident Response &amp; Systems Forensics</li>
+              <li><strong>Oracle AI Vector Search Certified Professional</strong> (2025)</li>
+              <li><strong>Oracle Cloud Infrastructure Foundations &amp; AI Foundations Associate</strong> (2025)</li>
+              <li><strong>Microsoft Certified: Azure AI Fundamentals</strong> (2024)</li>
+              <li><strong>Penetration Testing Certificate</strong> — Strathmore University iLabAfrica (2024)</li>
+            </ul>
+          </div>
+
+          <div class="cert-block">
+            <h3 class="status-warn"><i class="fa-solid fa-clock"></i> [IN_PROGRESS]</h3>
+            <ul class="term-ul">
+              <li><strong>Microsoft Certified: Cybersecurity Architect Expert</strong> (exam scheduled Sept 2026)</li>
+              <li><strong>Microsoft Certified: Fabric Data Engineer Associate</strong> (exam scheduled Sept 2026)</li>
+            </ul>
+          </div>
+
+          <div class="cert-actions">
+            <a href="https://credly.com/users/christopher-damian-munene" target="_blank" rel="noreferrer" class="btn btn--ghost" data-track="credly_click">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Verify on Credly
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. PROJECTS -->
+      <section id="projects" class="cv-section">
+        <div class="sec-cmd">
+          <span class="p-sym">$</span> ls -la <span class="sec-file">./projects</span>
+        </div>
+        <div class="sec-out projects-grid">
+          <div class="projects-col">
+            <article class="sub-box">
+              <h3><i class="fa-solid fa-ticket"></i> Helpdesk System (LAMP Stack)</h3>
+              <p class="muted-sub">Built a full-stack helpdesk platform; used generative AI to translate backend logic into readable documentation for non-technical staff.</p>
+              <div class="tree-tags"><span>PHP</span><span>MySQL</span><span>LAMP</span><span>Generative AI</span></div>
+            </article>
+            <article class="sub-box">
+              <h3><i class="fa-solid fa-car-side"></i> AWS DeepRacer Simulation</h3>
+              <p class="muted-sub">Built Python-based reinforcement learning models for autonomous racing simulations using AWS SageMaker concepts.</p>
+              <div class="tree-tags"><span>Python</span><span>AWS SageMaker</span><span>RL</span></div>
+            </article>
+          </div>
+          <div class="project-media">
+            <img src="assets/christopher-presenting.jpg" alt="Christopher presenting technical architecture" />
+            <span>Technical presentation &amp; systems documentation</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. REFERENCES -->
+      <section id="references" class="cv-section">
+        <div class="sec-cmd">
+          <span class="p-sym">$</span> cat <span class="sec-file">references.txt</span>
+        </div>
+        <div class="sec-out two-col">
+          <div class="sub-box">
+            <h3>Mr. Henry Wanyonyi</h3>
+            <p class="muted-sub">Director ICT, Ministry of Foreign and Diaspora Affairs</p>
+            <a href="tel:+254722755383" class="tel-link"><i class="fa-solid fa-phone"></i> +254 722 755383</a>
+          </div>
+          <div class="sub-box">
+            <h3>Mr. Isaac Mbela</h3>
+            <p class="muted-sub">Principal ICT Officer, Ministry of Foreign and Diaspora Affairs</p>
+            <a href="tel:+254720666695" class="tel-link"><i class="fa-solid fa-phone"></i> +254 720 666695</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. DIRECT CONTACT FORM -->
+      <section id="contact" class="cv-section">
+        <div class="sec-cmd">
+          <span class="p-sym">$</span> ./send_message --to <span class="sec-file">cdaymian@gmail.com</span>
+        </div>
+        <div class="sec-out">
+          <p class="muted-sub" style="margin-bottom:1rem;">Send a message directly to my inbox — no external email app required.</p>
+          <form id="contactForm" class="contact-form">
+            <input type="hidden" name="_subject" value="New Message from Terminal CV Portfolio" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="two-col">
+              <div class="field">
+                <label for="senderName">name *</label>
+                <input type="text" id="senderName" name="name" required placeholder="Jane Doe" />
+              </div>
+              <div class="field">
+                <label for="senderEmail">email *</label>
+                <input type="email" id="senderEmail" name="email" required placeholder="jane@company.com" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="senderOrg">organization / role (optional)</label>
+              <input type="text" id="senderOrg" name="organization" placeholder="Company or Forum Name" />
+            </div>
+
+            <div class="field">
+              <label for="senderMessage">message *</label>
+              <textarea id="senderMessage" name="message" rows="4" required placeholder="Write your message here..."></textarea>
+            </div>
+
+            <div class="form-foot">
+              <button type="submit" class="btn btn--green" id="sendMsgBtn">
+                <i class="fa-solid fa-paper-plane"></i> Transmit Message
+              </button>
+              <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="window-footer">
+      <span>© <span id="yearNow"></span> Christopher Damian Munene · Nairobi, Kenya</span>
+      <span>[EOF]</span>
+    </footer>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
