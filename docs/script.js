@@ -238,11 +238,11 @@
   // SILENT BACKGROUND ANALYTICS (NO PUBLIC UI)
   // =========================================
   const isLive = window.location.protocol === "http:" || window.location.protocol === "https:";
-  const NAMESPACE = "chrisdamian-munene-consult";
+  const NAMESPACE = "chrisdamian-munene-cv";
 
   function pingMetric(metric) {
     if (!isLive) return;
-    fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${metric}/up`, { method: "GET" }).catch(() => {});
+    fetch(`https://abacus.jasoncameron.dev/hit/${NAMESPACE}/${metric}`, { method: "GET" }).catch(() => {});
   }
 
   if (isLive && sessionStorage.getItem("munene_cv_visited") !== "1") {

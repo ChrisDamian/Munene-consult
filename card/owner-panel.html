@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Owner Panel — QR Pass &amp; CV Interactions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --card: #0d131f;
+      --sub: #111927;
+      --border: #1e293b;
+      --green: #4ade80;
+      --cyan: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      padding: 2rem 1.25rem;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .banner {
+      background: rgba(74, 222, 128, 0.08);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .banner h1 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--green);
+    }
+    .banner p { font-size: 0.85rem; color: var(--muted); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+    }
+    .panel h2 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .qr-box {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .qr-box span {
+      margin-top: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #04080e;
+    }
+    .modes {
+      display: inline-flex;
+      gap: 0.35rem;
+      padding: 0.25rem;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .mode-btn {
+      padding: 0.4rem 0.8rem;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--green);
+      color: #041008;
+      font-weight: 700;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--sub);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--green); color: var(--green); }
+    .btn.primary { background: var(--green); color: #041008; border-color: var(--green); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.85rem;
+    }
+    .stat-card {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      text-align: center;
+    }
+    .stat-val {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .stat-lbl {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .status-note {
+      margin-top: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    @media (max-width: 720px) {
+      .qr-grid { grid-template-columns: 1fr; }
+      .qr-box { margin: 0 auto; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <div>
+        <h1><i class="fa-solid fa-lock"></i> OWNER PANEL (UNLISTED)</h1>
+        <p>Unlisted private tool for your QR Pass &amp; live CV interaction metrics. Not linked from your public CV.</p>
+      </div>
+      <a href="https://chrisdamian.github.io/Munene-consult/" target="_blank" rel="noreferrer" class="btn">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Public CV
+      </a>
+    </div>
+
+    <section class="panel">
+      <h2>$ ./my-private-qr --target=live-cv</h2>
+      <div class="qr-grid">
+        <div class="qr-box">
+          <div id="qrcode"></div>
+          <span id="qrLabel">LIVE CV · GITHUB PAGES</span>
+        </div>
+        <div>
+          <div class="modes">
+            <button type="button" class="mode-btn active" data-mode="page">Live CV URL</button>
+            <button type="button" class="mode-btn" data-mode="vcard">vCard (.vcf)</button>
+            <button type="button" class="mode-btn" data-mode="linkedin">LinkedIn</button>
+          </div>
+          <p id="qrDesc" style="font-size:0.86rem;color:var(--muted);margin-bottom:1rem;">
+            Encodes https://chrisdamian.github.io/Munene-consult/ for sharing at forums.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="dlBoth"><i class="fa-solid fa-box-archive"></i> Download QR + vCard</button>
+            <button type="button" class="btn" id="dlQr"><i class="fa-solid fa-download"></i> Save QR PNG</button>
+            <button type="button" class="btn" id="dlVcf"><i class="fa-solid fa-address-card"></i> Save vCard</button>
+            <button type="button" class="btn" id="copyUrl"><i class="fa-regular fa-copy"></i> Copy URL</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2 style="margin-bottom:0;">$ ./analytics --live-interactions</h2>
+        <button type="button" class="btn" id="refreshStats"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-val" id="m-visits">—</span><span class="stat-lbl">Page Visits</span></div>
+        <div class="stat-card"><span class="stat-val" id="m-linkedin_click">—</span><span class="stat-lbl">LinkedIn Clicks</span></div>
+        <div class="stat-card"><span class="stat-val" id="m-cv_download">—</span><span class="stat-lbl">CV PDF Downloads</span></div>
+        <div class="stat-card"><span class="stat-val" id="m-vcard_download">—</span><span class="stat-lbl">vCard Saves</span></div>
+        <div class="stat-card"><span class="stat-val" id="m-contact_submit">—</span><span class="stat-lbl">Contact Forms</span></div>
+      </div>
+      <p class="status-note" id="statsNote">Fetching metrics from abacus.jasoncameron.dev...</p>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const LIVE_URL = "https://chrisdamian.github.io/Munene-consult/";
+    const LINKEDIN_URL = "https://linkedin.com/in/christopher-d-munene-116680303";
+    const NAMESPACE = "chrisdamian-munene-cv";
+    const VCARD_TEXT = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:Munene;Christopher;Damian;;",
+      "FN:Christopher Damian Munene",
+      "TITLE:IT & Information Security Professional",
+      "TEL;TYPE=WORK,VOICE:+254768698896",
+      "EMAIL;TYPE=PREF,INTERNET:cdaymian@gmail.com",
+      "ADR;TYPE=WORK:;;Nairobi;;;Kenya",
+      "URL:https://linkedin.com/in/christopher-d-munene-116680303",
+      "END:VCARD"
+    ].join("\n");
+
+    let currentMode = "page";
+    const qrEl = document.getElementById("qrcode");
+    const qrLabel = document.getElementById("qrLabel");
+    const qrDesc = document.getElementById("qrDesc");
+
+    function renderQR(mode) {
+      currentMode = mode;
+      let text = LIVE_URL;
+      let label = "LIVE CV · GITHUB PAGES";
+      let desc = `Encodes ${LIVE_URL} for sharing at forums.`;
+      if (mode === "vcard") {
+        text = VCARD_TEXT;
+        label = "VCARD 3.0 · OFFLINE CONTACT";
+        desc = "Encodes your contact details for instant offline phone saving.";
+      } else if (mode === "linkedin") {
+        text = LINKEDIN_URL;
+        label = "LINKEDIN · CHRISTOPHER MUNENE";
+        desc = `Encodes ${LINKEDIN_URL} directly.`;
+      }
+      qrEl.innerHTML = "";
+      new QRCode(qrEl, { text, width: 196, height: 196, colorDark: "#04080e", colorLight: "#ffffff" });
+      qrLabel.textContent = label;
+      qrDesc.textContent = desc;
+    }
+
+    document.querySelectorAll(".mode-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        renderQR(b.dataset.mode);
+      });
+    });
+    renderQR("page");
+
+    function downloadQr() {
+      const src = qrEl.querySelector("canvas") || qrEl.querySelector("img");
+      if (!src) return;
+      const pad = 24;
+      const out = document.createElement("canvas");
+      out.width = 196 + pad * 2;
+      out.height = 196 + pad * 2 + 24;
+      const ctx = out.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(src, pad, pad, 196, 196);
+      ctx.fillStyle = "#04080e";
+      ctx.font = "bold 11px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("CHRISTOPHER D. MUNENE · CV", out.width / 2, out.height - 12);
+      const a = document.createElement("a");
+      a.download = `christopher-munene-${currentMode}-qr.png`;
+      a.href = out.toDataURL("image/png");
+      a.click();
+    }
+
+    function downloadVcf() {
+      const blob = new Blob([VCARD_TEXT], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Christopher_Damian_Munene.vcf";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("dlQr").addEventListener("click", downloadQr);
+    document.getElementById("dlVcf").addEventListener("click", downloadVcf);
+    document.getElementById("dlBoth").addEventListener("click", () => {
+      downloadQr();
+      setTimeout(downloadVcf, 180);
+    });
+    document.getElementById("copyUrl").addEventListener("click", () => {
+      navigator.clipboard.writeText(currentMode === "linkedin" ? LINKEDIN_URL : LIVE_URL);
+      document.getElementById("copyUrl").innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+      setTimeout(() => {
+        document.getElementById("copyUrl").innerHTML = '<i class="fa-regular fa-copy"></i> Copy URL';
+      }, 1500);
+    });
+
+    const METRICS = ["visits", "linkedin_click", "cv_download", "vcard_download", "contact_submit"];
+    async function loadStats() {
+      const note = document.getElementById("statsNote");
+      note.textContent = "Refreshing...";
+      for (const m of METRICS) {
+        const el = document.getElementById(`m-${m}`);
+        try {
+          const r = await fetch(`https://abacus.jasoncameron.dev/get/${NAMESPACE}/${m}`);
+          if (r.status === 404) {
+            el.textContent = "0";
+            continue;
+          }
+          const d = await r.json();
+          el.textContent = typeof d.value === "number" ? d.value.toLocaleString() : "0";
+        } catch {
+          el.textContent = "0";
+        }
+      }
+      note.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+    }
+    document.getElementById("refreshStats").addEventListener("click", loadStats);
+    loadStats();
+  </script>
+</body>
+</html>
