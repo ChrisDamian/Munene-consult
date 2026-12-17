@@ -105,6 +105,13 @@
     });
 
     if (currentLangLabel) currentLangLabel.textContent = code.toUpperCase();
+
+    const cvDownloadBtn = document.getElementById("cvDownloadBtn");
+    if (cvDownloadBtn) {
+      const upper = code.toUpperCase();
+      cvDownloadBtn.href = `assets/cv/CV_${upper}.pdf`;
+      cvDownloadBtn.download = `Christopher_Damian_Munene_CV_${upper}.pdf`;
+    }
   }
 
   if (langMenuBtn && langMenu) {
