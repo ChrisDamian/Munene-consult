@@ -72,6 +72,68 @@
   }
 
   // =========================================
+  // MULTILINGUAL I18N (EN, SW, FR, ES, AR)
+  // =========================================
+  const LANG_KEY = "munene_lang";
+  const langMenuBtn = document.getElementById("langMenuBtn");
+  const langMenu = document.getElementById("langMenu");
+  const currentLangLabel = document.getElementById("currentLangLabel");
+  const supportedLangs = ["en", "sw", "fr", "es", "ar"];
+
+  function setLangMenuOpen(open) {
+    if (!langMenu || !langMenuBtn) return;
+    langMenu.classList.toggle("is-open", open);
+    langMenuBtn.setAttribute("aria-expanded", String(open));
+    langMenu.setAttribute("aria-hidden", String(!open));
+  }
+
+  function setLanguage(lang) {
+    const code = supportedLangs.includes(lang) ? lang : "en";
+    const dict = (window.I18N && window.I18N[code]) || (window.I18N && window.I18N.en) || {};
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+    localStorage.setItem(LANG_KEY, code);
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (dict[key]) el.textContent = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.dataset.i18nPlaceholder;
+      if (dict[key]) el.placeholder = dict[key];
+    });
+
+    if (currentLangLabel) currentLangLabel.textContent = code.toUpperCase();
+  }
+
+  if (langMenuBtn && langMenu) {
+    langMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMenuOpen(false);
+      setLangMenuOpen(!langMenu.classList.contains("is-open"));
+    });
+
+    langMenu.querySelectorAll(".lang-opt").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        setLanguage(opt.dataset.lang);
+        setLangMenuOpen(false);
+        showToast(`Language: ${opt.dataset.lang.toUpperCase()}`);
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!langMenu.contains(e.target) && e.target !== langMenuBtn) {
+        setLangMenuOpen(false);
+      }
+    });
+  }
+
+  const browserPrefix = (navigator.language || "en").slice(0, 2).toLowerCase();
+  const initialLang = localStorage.getItem(LANG_KEY) || (supportedLangs.includes(browserPrefix) ? browserPrefix : "en");
+  setLanguage(initialLang);
+
+  // =========================================
   // TOGGLE SQUASH & MAGNETIC BUTTONS
   // =========================================
   document.querySelectorAll(".squashable, .chip").forEach((el) => {

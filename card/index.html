@@ -28,19 +28,32 @@
       <div class="window-title">chris@munene-cv: ~/portfolio (bash)</div>
       <div class="window-actions">
         <div class="origin-menu-wrap">
+          <button type="button" class="win-btn squashable" id="langMenuBtn" aria-expanded="false" aria-controls="langMenu" title="Select Language">
+            <i class="fa-solid fa-globe"></i> <span id="currentLangLabel">EN</span>
+          </button>
+          <div class="origin-menu" id="langMenu" role="menu" aria-hidden="true">
+            <button type="button" class="lang-opt" data-lang="en" role="menuitem">EN — English</button>
+            <button type="button" class="lang-opt" data-lang="sw" role="menuitem">SW — Kiswahili</button>
+            <button type="button" class="lang-opt" data-lang="fr" role="menuitem">FR — Français</button>
+            <button type="button" class="lang-opt" data-lang="es" role="menuitem">ES — Español</button>
+            <button type="button" class="lang-opt" data-lang="ar" role="menuitem">AR — العربية</button>
+          </div>
+        </div>
+        <div class="origin-menu-wrap">
           <button type="button" class="win-btn squashable" id="originMenuBtn" aria-expanded="false" aria-controls="originMenu">
-            <i class="fa-solid fa-bars-staggered"></i> <span>Menu</span>
+            <i class="fa-solid fa-bars-staggered"></i> <span data-i18n="win.menu">Menu</span>
           </button>
           <div class="origin-menu" id="originMenu" role="menu" aria-hidden="true">
             <a href="#summary" role="menuitem"><span class="p-sym">$</span> ./summary</a>
             <a href="#experience" role="menuitem"><span class="p-sym">$</span> ./experience</a>
             <a href="#certifications" role="menuitem"><span class="p-sym">$</span> ./certs</a>
+            <a href="#play" role="menuitem"><span class="p-sym">$</span> ./play</a>
             <a href="#contact" role="menuitem"><span class="p-sym">$</span> ./contact</a>
-            <button type="button" id="copyEmailMenuBtn" role="menuitem"><i class="fa-regular fa-copy"></i> Copy Email</button>
+            <button type="button" id="copyEmailMenuBtn" role="menuitem"><i class="fa-regular fa-copy"></i> <span data-i18n="win.copyEmail">Copy Email</span></button>
           </div>
         </div>
         <a href="#contact" class="win-btn squashable">
-          <i class="fa-solid fa-envelope"></i> <span>Contact</span>
+          <i class="fa-solid fa-envelope"></i> <span data-i18n="win.contact">Contact</span>
         </a>
         <a href="assets/CV_26.pdf" download="Christopher_Damian_Munene_CV.pdf" class="win-btn win-btn--accent magnetic squashable" data-track="cv_download">
           <i class="fa-solid fa-file-arrow-down"></i> <span>CV.pdf</span>
@@ -64,9 +77,9 @@
             <span class="p-cmd">whoami --full</span><span class="cursor">█</span>
           </div>
           <h1>CHRISTOPHER DAMIAN MUNENE</h1>
-          <p class="hero-role">IT &amp; Information Security Professional · BSc Information Security &amp; Forensics</p>
+          <p class="hero-role" data-i18n="hero.role">IT &amp; Information Security Professional · BSc Information Security &amp; Forensics</p>
           <div class="hero-meta">
-            <span><i class="fa-solid fa-location-dot"></i> Nairobi, Kenya</span>
+            <span><i class="fa-solid fa-location-dot"></i> <span data-i18n="hero.location">Nairobi, Kenya</span></span>
             <a href="tel:+254768698896"><i class="fa-solid fa-phone"></i> +254 768 698896</a>
             <a href="mailto:cdaymian@gmail.com"><i class="fa-solid fa-envelope"></i> cdaymian@gmail.com</a>
           </div>
@@ -82,7 +95,7 @@
               <i class="fa-brands fa-github"></i> GitHub
             </a>
             <button type="button" class="btn btn--green magnetic squashable" id="saveVcfBtn" data-track="vcard_download">
-              <i class="fa-solid fa-address-card"></i> Save Contact (.vcf)
+              <i class="fa-solid fa-address-card"></i> <span data-i18n="hero.saveVcf">Save Contact (.vcf)</span>
             </button>
           </div>
         </div>
@@ -112,8 +125,8 @@
       <!-- INTERACTIVE SHELL -->
       <section class="shell-box" aria-label="Interactive Terminal">
         <div class="shell-log" id="shellOutput">
-          <div class="shell-welcome">
-            Welcome to <strong>munene-cv v2.0</strong>. Type <code>help</code> (press <code>Tab</code> to autocomplete, <code>↑/↓</code> for history) or click a command:
+          <div class="shell-welcome" data-i18n="shell.welcome">
+            Welcome to munene-cv v2.0. Type help (Tab to autocomplete, ↑/↓ for history) or click a command:
           </div>
         </div>
         <div class="shell-shortcuts">
@@ -130,7 +143,7 @@
           <label for="shellInput" class="p-label">
             <span class="p-user">visitor@munene-cv</span><span class="p-sep">:</span><span class="p-dir">~</span><span class="p-sym">$</span>
           </label>
-          <input type="text" id="shellInput" placeholder="enter command (e.g. help, experience, certs)..." spellcheck="false" />
+          <input type="text" id="shellInput" data-i18n-placeholder="shell.placeholder" placeholder="enter command (e.g. help, experience, certs)..." spellcheck="false" />
         </form>
       </section>
 
@@ -140,8 +153,8 @@
           <span class="p-sym">$</span> cat <span class="sec-file">professional_summary.txt</span>
         </div>
         <div class="sec-out">
-          <p class="summary-copy">
-            IT and Information Security professional with a <strong>BSc in Information Security and Forensics (Second Class Honours Upper Division)</strong> and hands-on experience across government, diplomatic, and utility environments. Skilled in vulnerability assessment, ICT systems support, network and endpoint troubleshooting, and clear technical documentation. Currently expanding into cloud security and AI-driven operations through active Microsoft, Oracle, and IBM certification pathways.
+          <p class="summary-copy" data-i18n="summary.text">
+            IT and Information Security professional with a BSc in Information Security and Forensics (Second Class Honours Upper Division) and hands-on experience across government, diplomatic, and utility environments. Skilled in vulnerability assessment, ICT systems support, network and endpoint troubleshooting, and clear technical documentation. Currently expanding into cloud security and AI-driven operations through active Microsoft, Oracle, and IBM certification pathways.
           </p>
         </div>
       </section>
@@ -153,7 +166,7 @@
         </div>
         <div class="sec-out tree-list">
           <div class="tree-group">
-            <div class="tree-branch">├── <span class="branch-name">IT_&_Security/</span></div>
+            <div class="tree-branch">├── <span class="branch-name" data-i18n="skills.itsec">IT_&_Security/</span></div>
             <div class="tree-tags">
               <span>Vulnerability Assessment</span>
               <span>ICT Systems Security</span>
@@ -164,7 +177,7 @@
             </div>
           </div>
           <div class="tree-group">
-            <div class="tree-branch">├── <span class="branch-name">Technical/</span></div>
+            <div class="tree-branch">├── <span class="branch-name" data-i18n="skills.tech">Technical/</span></div>
             <div class="tree-tags">
               <span>Windows Support</span>
               <span>SQL</span>
@@ -174,7 +187,7 @@
             </div>
           </div>
           <div class="tree-group">
-            <div class="tree-branch">└── <span class="branch-name">Professional/</span></div>
+            <div class="tree-branch">└── <span class="branch-name" data-i18n="skills.prof">Professional/</span></div>
             <div class="tree-tags">
               <span>Confidential Data Handling</span>
               <span>Stakeholder Communication</span>
@@ -194,56 +207,56 @@
           <article class="log-entry">
             <div class="log-head">
               <div>
-                <h3>ICT Project Support (Intern) — VAPT Engagement</h3>
+                <h3 data-i18n="exp.unes.role">ICT Project Support (Intern) — VAPT Engagement</h3>
                 <span class="log-org">University of Nairobi Enterprise Services (UNES)</span>
               </div>
-              <span class="log-date">July 2026 – Present</span>
+              <span class="log-date" data-i18n="exp.unes.date">July 2026 – Present</span>
             </div>
             <ul>
-              <li>Contracted as a technical consultant on a scoped vulnerability assessment and penetration testing engagement covering network perimeter, web/API, mobile, cloud, database, and physical-security surfaces.</li>
-              <li>Developing methodology and tooling documentation (<strong>OpenVAS</strong>, <strong>Metasploit</strong>) used by the assessment team across the engagement.</li>
+              <li data-i18n="exp.unes.b1">Contracted as a technical consultant on a scoped vulnerability assessment and penetration testing engagement covering network perimeter, web/API, mobile, cloud, database, and physical-security surfaces.</li>
+              <li data-i18n="exp.unes.b2">Developing methodology and tooling documentation (OpenVAS, Metasploit) used by the assessment team across the engagement.</li>
             </ul>
           </article>
 
           <article class="log-entry">
             <div class="log-head">
               <div>
-                <h3>ICT Support, Documentation &amp; Operations — Africa Forward Summit</h3>
+                <h3 data-i18n="exp.af.role">ICT Support, Documentation &amp; Operations — Africa Forward Summit</h3>
                 <span class="log-org">Ministry of Foreign &amp; Diaspora Affairs</span>
               </div>
-              <span class="log-date">April 2026</span>
+              <span class="log-date" data-i18n="exp.af.date">April 2026</span>
             </div>
             <ul>
-              <li>Delivered ICT troubleshooting and systems support during preparation and live execution of a two-country diplomatic summit hosted in Nairobi.</li>
-              <li>Maintained material and data integrity under strict confidentiality protocols across multiple government and international entities.</li>
+              <li data-i18n="exp.af.b1">Delivered ICT troubleshooting and systems support during preparation and live execution of a two-country diplomatic summit hosted in Nairobi.</li>
+              <li data-i18n="exp.af.b2">Maintained material and data integrity under strict confidentiality protocols across multiple government and international entities.</li>
             </ul>
           </article>
 
           <article class="log-entry">
             <div class="log-head">
               <div>
-                <h3>Information Technology Support Attaché</h3>
+                <h3 data-i18n="exp.mfa.role">Information Technology Support Attaché</h3>
                 <span class="log-org">Ministry of Foreign Affairs, State Department</span>
               </div>
-              <span class="log-date">Jan – May 2026</span>
+              <span class="log-date" data-i18n="exp.mfa.date">Jan – May 2026</span>
             </div>
             <ul>
-              <li>Supported secure ICT operations in a diplomatic environment, including workstation deployment, software support, and secure communications handling.</li>
-              <li>Implemented standardized security configuration checklists to ensure all deployed hardware met Ministry compliance requirements.</li>
+              <li data-i18n="exp.mfa.b1">Supported secure ICT operations in a diplomatic environment, including workstation deployment, software support, and secure communications handling.</li>
+              <li data-i18n="exp.mfa.b2">Implemented standardized security configuration checklists to ensure all deployed hardware met Ministry compliance requirements.</li>
             </ul>
           </article>
 
           <article class="log-entry">
             <div class="log-head">
               <div>
-                <h3>Information Technology Support Attaché</h3>
+                <h3 data-i18n="exp.kplc.role">Information Technology Support Attaché</h3>
                 <span class="log-org">Kenya Power &amp; Lighting Company (KPLC)</span>
               </div>
-              <span class="log-date">Jan – Apr 2023</span>
+              <span class="log-date" data-i18n="exp.kplc.date">Jan – Apr 2023</span>
             </div>
             <ul>
-              <li>Supported ICT service delivery and network troubleshooting for a national utility provider's business and operational teams.</li>
-              <li>Helped maintain network reliability for essential-service departments by identifying hardware issues before they caused outages.</li>
+              <li data-i18n="exp.kplc.b1">Supported ICT service delivery and network troubleshooting for a national utility provider's business and operational teams.</li>
+              <li data-i18n="exp.kplc.b2">Helped maintain network reliability for essential-service departments by identifying hardware issues before they caused outages.</li>
             </ul>
           </article>
         </div>
@@ -257,14 +270,14 @@
         <div class="sec-out two-col">
           <div class="sub-box">
             <span class="badge-year">2026</span>
-            <h3>BSc Information Security and Forensics</h3>
-            <p class="accent-sub">Second Class Honours Upper Division</p>
+            <h3 data-i18n="edu.bsc.title">BSc Information Security and Forensics</h3>
+            <p class="accent-sub" data-i18n="edu.bsc.hon">Second Class Honours Upper Division</p>
             <p class="muted-sub">KCA University, Nairobi</p>
           </div>
           <div class="sub-box">
             <span class="badge-year">2023</span>
-            <h3>Diploma in Business and Information Technology</h3>
-            <p class="accent-sub">Credit</p>
+            <h3 data-i18n="edu.dip.title">Diploma in Business and Information Technology</h3>
+            <p class="accent-sub" data-i18n="edu.dip.hon">Credit</p>
             <p class="muted-sub">KCA University, Nairobi</p>
           </div>
         </div>
@@ -277,7 +290,7 @@
         </div>
         <div class="sec-out">
           <div class="cert-block">
-            <h3 class="status-ok"><i class="fa-solid fa-circle-check"></i> [EARNED]</h3>
+            <h3 class="status-ok"><i class="fa-solid fa-circle-check"></i> <span data-i18n="certs.earned">[EARNED]</span></h3>
             <ul class="term-ul">
               <li><strong>Microsoft Certified: Cybersecurity Architect Expert</strong> (2026)</li>
               <li><strong>Microsoft Certified: Fabric Data Engineer Associate</strong> (2026)</li>
@@ -291,7 +304,7 @@
 
           <div class="cert-actions">
             <a href="https://credly.com/users/christopher-damian-munene" target="_blank" rel="noreferrer" class="btn btn--ghost" data-track="credly_click">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Verify on Credly
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="certs.verify">Verify on Credly</span>
             </a>
           </div>
         </div>
@@ -305,19 +318,19 @@
         <div class="sec-out projects-grid">
           <div class="projects-col">
             <article class="sub-box">
-              <h3><i class="fa-solid fa-ticket"></i> Helpdesk System (LAMP Stack)</h3>
-              <p class="muted-sub">Built a full-stack helpdesk platform; used generative AI to translate backend logic into readable documentation for non-technical staff.</p>
+              <h3><i class="fa-solid fa-ticket"></i> <span data-i18n="proj.helpdesk.title">Helpdesk System (LAMP Stack)</span></h3>
+              <p class="muted-sub" data-i18n="proj.helpdesk.desc">Built a full-stack helpdesk platform; used generative AI to translate backend logic into readable documentation for non-technical staff.</p>
               <div class="tree-tags"><span>PHP</span><span>MySQL</span><span>LAMP</span><span>Generative AI</span></div>
             </article>
             <article class="sub-box">
-              <h3><i class="fa-solid fa-car-side"></i> AWS DeepRacer Simulation</h3>
-              <p class="muted-sub">Built Python-based reinforcement learning models for autonomous racing simulations using AWS SageMaker concepts.</p>
+              <h3><i class="fa-solid fa-car-side"></i> <span data-i18n="proj.deepracer.title">AWS DeepRacer Simulation</span></h3>
+              <p class="muted-sub" data-i18n="proj.deepracer.desc">Built Python-based reinforcement learning models for autonomous racing simulations using AWS SageMaker concepts.</p>
               <div class="tree-tags"><span>Python</span><span>AWS SageMaker</span><span>RL</span></div>
             </article>
           </div>
           <div class="project-media">
             <img src="assets/christopher-presenting.jpg" alt="Christopher presenting technical architecture" />
-            <span>Technical presentation &amp; systems documentation</span>
+            <span data-i18n="proj.caption">Technical presentation &amp; systems documentation</span>
           </div>
         </div>
       </section>
@@ -332,15 +345,15 @@
             <span class="pong-score">YOU: <strong id="pongPlayerScore">0</strong> &nbsp;|&nbsp; CPU: <strong id="pongCpuScore">0</strong></span>
             <div class="pong-controls">
               <button type="button" class="btn btn--green squashable" id="pongStartBtn">
-                <i class="fa-solid fa-play"></i> <span>Start Game</span>
+                <i class="fa-solid fa-play"></i> <span data-i18n="pong.start">Start Game</span>
               </button>
               <button type="button" class="btn btn--ghost squashable" id="pongResetBtn">
-                <i class="fa-solid fa-rotate-left"></i> <span>Reset</span>
+                <i class="fa-solid fa-rotate-left"></i> <span data-i18n="pong.reset">Reset</span>
               </button>
             </div>
           </div>
           <canvas id="pongCanvas" class="pong-canvas" width="640" height="280" aria-label="Terminal Ping Pong Game"></canvas>
-          <p class="pong-hint">Move your mouse, touch/drag inside the arena, or use <code>↑</code> / <code>↓</code> (or <code>W</code> / <code>S</code>) to control the left paddle.</p>
+          <p class="pong-hint" data-i18n="pong.hint">Move your mouse, touch/drag inside the arena, or use ↑ / ↓ (or W / S) to control the left paddle.</p>
         </div>
       </section>
 
@@ -351,8 +364,8 @@
         </div>
         <div class="sec-out">
           <div class="sub-box">
-            <h3><i class="fa-solid fa-shield-halved"></i> References Available Upon Request</h3>
-            <p class="muted-sub">To protect referee privacy, names and direct contact details are not published publicly. Professional and academic references will be provided promptly upon request via the <a href="#contact" class="tel-link" style="margin-top:0;">contact form</a> or <a href="https://linkedin.com/in/christopher-d-munene-116680303" target="_blank" rel="noreferrer" class="tel-link" style="margin-top:0;">LinkedIn</a>.</p>
+            <h3><i class="fa-solid fa-shield-halved"></i> <span data-i18n="refs.title">References Available Upon Request</span></h3>
+            <p class="muted-sub" data-i18n="refs.desc">To protect referee privacy, names and direct contact details are not published publicly. Professional and academic references will be provided promptly upon request via the contact form or LinkedIn.</p>
           </div>
         </div>
       </section>
@@ -363,7 +376,7 @@
           <span class="p-sym">$</span> ./send_message --to <span class="sec-file">cdaymian@gmail.com</span>
         </div>
         <div class="sec-out">
-          <p class="muted-sub" style="margin-bottom:1rem;">Send a message directly to my inbox — no external email app required.</p>
+          <p class="muted-sub" style="margin-bottom:1rem;" data-i18n="contact.intro">Send a message directly to my inbox — no external email app required.</p>
           <form id="contactForm" class="contact-form">
             <input type="hidden" name="_subject" value="New Message from Terminal CV Portfolio" />
             <input type="hidden" name="_captcha" value="false" />
@@ -371,28 +384,28 @@
 
             <div class="two-col">
               <div class="field">
-                <label for="senderName">name *</label>
+                <label for="senderName" data-i18n="contact.name">name *</label>
                 <input type="text" id="senderName" name="name" required placeholder="Jane Doe" />
               </div>
               <div class="field">
-                <label for="senderEmail">email *</label>
+                <label for="senderEmail" data-i18n="contact.email">email *</label>
                 <input type="email" id="senderEmail" name="email" required placeholder="jane@company.com" />
               </div>
             </div>
 
             <div class="field">
-              <label for="senderOrg">organization / role (optional)</label>
+              <label for="senderOrg" data-i18n="contact.org">organization / role (optional)</label>
               <input type="text" id="senderOrg" name="organization" placeholder="Company or Forum Name" />
             </div>
 
             <div class="field">
-              <label for="senderMessage">message *</label>
+              <label for="senderMessage" data-i18n="contact.msg">message *</label>
               <textarea id="senderMessage" name="message" rows="4" required placeholder="Write your message here..."></textarea>
             </div>
 
             <div class="form-foot">
               <button type="submit" class="btn btn--green magnetic squashable" id="sendMsgBtn">
-                <i class="fa-solid fa-paper-plane"></i> Transmit Message
+                <i class="fa-solid fa-paper-plane"></i> <span data-i18n="contact.send">Transmit Message</span>
               </button>
               <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
             </div>
@@ -405,7 +418,7 @@
     <footer class="window-footer">
       <span>© <span id="yearNow"></span> Christopher Damian Munene · Nairobi, Kenya</span>
       <div class="footer-links">
-        <button type="button" class="footer-link-btn" id="openCookiePolicyBtn">Cookie &amp; Privacy Policy</button>
+        <button type="button" class="footer-link-btn" id="openCookiePolicyBtn" data-i18n="footer.policy">Cookie &amp; Privacy Policy</button>
         <span>[EOF]</span>
       </div>
     </footer>
@@ -414,13 +427,13 @@
   <!-- COOKIE CONSENT BANNER -->
   <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie Consent" hidden>
     <div class="cookie-text">
-      <strong><i class="fa-solid fa-cookie-bite"></i> Cookie &amp; Telemetry Notice</strong>
-      <p>Essential storage remembers your preference. With your consent, we also collect anonymous visit &amp; interaction metrics (device type, referrer source, CV downloads, LinkedIn clicks, and Ping Pong plays).</p>
+      <strong><i class="fa-solid fa-cookie-bite"></i> <span data-i18n="cookie.title">Cookie &amp; Telemetry Notice</span></strong>
+      <p data-i18n="cookie.desc">Essential storage remembers your language &amp; consent preference. With your consent, we collect anonymous visit &amp; interaction metrics (device type, referrer, CV downloads, LinkedIn clicks, and Ping Pong plays).</p>
     </div>
     <div class="cookie-actions">
-      <button type="button" class="btn btn--green squashable" id="acceptCookiesBtn">Accept Analytics</button>
-      <button type="button" class="btn btn--ghost squashable" id="declineCookiesBtn">Essential Only</button>
-      <button type="button" class="footer-link-btn" id="bannerPolicyBtn">Read Policy</button>
+      <button type="button" class="btn btn--green squashable" id="acceptCookiesBtn" data-i18n="cookie.accept">Accept Analytics</button>
+      <button type="button" class="btn btn--ghost squashable" id="declineCookiesBtn" data-i18n="cookie.decline">Essential Only</button>
+      <button type="button" class="footer-link-btn" id="bannerPolicyBtn" data-i18n="cookie.read">Read Policy</button>
     </div>
   </div>
 
@@ -428,13 +441,13 @@
   <div class="policy-modal" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle" hidden>
     <div class="policy-card">
       <div class="policy-head">
-        <h2 id="policyTitle"><i class="fa-solid fa-file-shield"></i> Cookie &amp; Privacy Policy</h2>
+        <h2 id="policyTitle"><i class="fa-solid fa-file-shield"></i> <span data-i18n="policy.title">Cookie &amp; Privacy Policy</span></h2>
         <button type="button" class="win-btn" id="closePolicyBtn" aria-label="Close Cookie Policy"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="policy-body">
-        <p>This static portfolio &amp; Terminal CV respects your privacy and clearly accounts for all storage and external requests:</p>
+        <p data-i18n="policy.intro">This static portfolio &amp; Terminal CV respects your privacy and clearly accounts for all storage and external requests:</p>
         <ul class="term-ul">
-          <li><strong>Essential Storage (Always Active):</strong> Uses browser <code>localStorage</code> (<code>munene_cookie_consent</code>) and <code>sessionStorage</code> strictly to remember your consent choice and prevent duplicate session counts.</li>
+          <li><strong>Essential Storage (Always Active):</strong> Uses browser <code>localStorage</code> (<code>munene_cookie_consent</code>, <code>munene_lang</code>) and <code>sessionStorage</code> strictly to remember your consent &amp; language choices and prevent duplicate session counts.</li>
           <li><strong>Optional Analytics (Only If Accepted):</strong> When you click <em>Accept Analytics</em>, anonymous aggregate counters are sent to <code>abacus.jasoncameron.dev</code> for: page visits, device category (mobile vs. desktop), referrer source (e.g., LinkedIn vs. direct/QR), LinkedIn/Credly/GitHub clicks, CV PDF &amp; vCard downloads, Contact form submissions, and Terminal Ping Pong plays. No names, emails, or IP addresses are stored in analytics.</li>
           <li><strong>Direct Contact Form:</strong> When you voluntarily submit the Contact form, your name, email, organization, and message are transmitted via <code>formsubmit.co</code> directly to <code>cdaymian@gmail.com</code> solely to reply to your inquiry.</li>
           <li><strong>Fonts &amp; Icons:</strong> Loads Google Fonts (<code>Inter</code>, <code>JetBrains Mono</code>) and Font Awesome icons from Cloudflare CDN.</li>
@@ -442,14 +455,15 @@
         </ul>
       </div>
       <div class="policy-foot">
-        <button type="button" class="btn btn--green" id="modalAcceptBtn">Accept Analytics</button>
-        <button type="button" class="btn btn--ghost" id="modalDeclineBtn">Use Essential Only</button>
+        <button type="button" class="btn btn--green" id="modalAcceptBtn" data-i18n="cookie.accept">Accept Analytics</button>
+        <button type="button" class="btn btn--ghost" id="modalDeclineBtn" data-i18n="policy.useEssential">Use Essential Only</button>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="translations.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
