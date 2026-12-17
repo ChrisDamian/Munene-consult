@@ -78,7 +78,7 @@
   const langMenuBtn = document.getElementById("langMenuBtn");
   const langMenu = document.getElementById("langMenu");
   const currentLangLabel = document.getElementById("currentLangLabel");
-  const supportedLangs = ["en", "sw", "fr", "es", "ar"];
+  const supportedLangs = ["en", "sw", "fr", "es", "ar", "zh", "pt"];
 
   function setLangMenuOpen(open) {
     if (!langMenu || !langMenuBtn) return;
