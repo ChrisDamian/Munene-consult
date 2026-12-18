@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Owner Panel — QR Pass &amp; CV Interactions</title>
+  <title>Owner Panel — QR Pass &amp; Visitor Log Book</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
@@ -15,6 +15,7 @@
       --border: #1e293b;
       --green: #4ade80;
       --cyan: #38bdf8;
+      --amber: #fbbf24;
       --text: #e2e8f0;
       --muted: #94a3b8;
     }
@@ -27,7 +28,7 @@
       line-height: 1.5;
     }
     .wrap {
-      max-width: 920px;
+      max-width: 1120px;
       margin: 0 auto;
       display: grid;
       gap: 1.5rem;
@@ -112,13 +113,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.55rem 0.95rem;
+      padding: 0.52rem 0.9rem;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--sub);
       color: var(--text);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
@@ -156,6 +157,72 @@
       font-size: 0.75rem;
       color: var(--muted);
     }
+    /* Log Book */
+    .log-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .log-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .log-input, .log-select {
+      padding: 0.48rem 0.75rem;
+      border-radius: 7px;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      outline: none;
+    }
+    .log-input:focus, .log-select:focus { border-color: var(--green); }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--sub);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-align: left;
+    }
+    th, td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: #0b101b;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.025); }
+    .evt-badge {
+      display: inline-block;
+      padding: 0.16rem 0.5rem;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(74, 222, 128, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+    }
+    .evt-badge.contact {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
     @media (max-width: 720px) {
       .qr-grid { grid-template-columns: 1fr; }
       .qr-box { margin: 0 auto; }
@@ -167,8 +234,8 @@
   <div class="wrap">
     <div class="banner">
       <div>
-        <h1><i class="fa-solid fa-lock"></i> OWNER PANEL (UNLISTED)</h1>
-        <p>Unlisted private tool for your QR Pass &amp; live CV interaction metrics. Not linked from your public CV.</p>
+        <h1><i class="fa-solid fa-book"></i> OWNER LOG BOOK &amp; QR PASS (UNLISTED)</h1>
+        <p>Unlisted private console for your QR Pass, aggregate counters, and timestamped visitor log book.</p>
       </div>
       <a href="https://chrisdamian.github.io/Munene-consult/" target="_blank" rel="noreferrer" class="btn">
         <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Public CV
@@ -203,8 +270,8 @@
 
     <section class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-        <h2 style="margin-bottom:0;">$ ./analytics --live-interactions</h2>
-        <button type="button" class="btn" id="refreshStats"><i class="fa-solid fa-rotate"></i> Refresh</button>
+        <h2 style="margin-bottom:0;">$ ./analytics --aggregate-totals</h2>
+        <button type="button" class="btn" id="refreshStats"><i class="fa-solid fa-rotate"></i> Refresh All</button>
       </div>
       <div class="stats-grid">
         <div class="stat-card"><span class="stat-val" id="m-visits">—</span><span class="stat-lbl">Consented Visits</span></div>
@@ -218,7 +285,50 @@
         <div class="stat-card"><span class="stat-val" id="m-linkedin_ref">—</span><span class="stat-lbl">From LinkedIn</span></div>
         <div class="stat-card"><span class="stat-val" id="m-direct_qr_visits">—</span><span class="stat-lbl">Direct / QR Scans</span></div>
       </div>
-      <p class="status-note" id="statsNote">Fetching metrics from abacus.jasoncameron.dev...</p>
+      <p class="status-note" id="statsNote">Fetching metrics...</p>
+    </section>
+
+    <section class="panel">
+      <div class="log-toolbar">
+        <h2 style="margin-bottom:0;">$ tail -f ./visitor_logbook.jsonl</h2>
+        <div class="log-filters">
+          <select id="eventFilter" class="log-select" aria-label="Filter by event">
+            <option value="">All Events</option>
+            <option value="VISIT">VISIT</option>
+            <option value="CV_DOWNLOAD">CV_DOWNLOAD</option>
+            <option value="LINKEDIN_CLICK">LINKEDIN_CLICK</option>
+            <option value="CREDLY_CLICK">CREDLY_CLICK</option>
+            <option value="GITHUB_CLICK">GITHUB_CLICK</option>
+            <option value="VCARD_DOWNLOAD">VCARD_DOWNLOAD</option>
+            <option value="PONG_PLAY">PONG_PLAY</option>
+            <option value="CONTACT_FORM">CONTACT_FORM</option>
+          </select>
+          <input type="text" id="logSearch" class="log-input" placeholder="Search city, OS, browser..." />
+          <button type="button" class="btn" id="exportCsvBtn"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Event</th>
+              <th>Location (City, Country)</th>
+              <th>Timezone</th>
+              <th>Device / OS / Browser</th>
+              <th>Lang</th>
+              <th>Source</th>
+              <th>Screen</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody">
+            <tr><td colspan="9" style="text-align:center;color:var(--muted);">Loading log book entries...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="status-note" id="logNote">Only visitors who accept analytics appear in the log book.</p>
     </section>
   </div>
 
@@ -227,6 +337,7 @@
     const LIVE_URL = "https://chrisdamian.github.io/Munene-consult/";
     const LINKEDIN_URL = "https://linkedin.com/in/christopher-d-munene-116680303";
     const NAMESPACE = "chrisdamian-munene-cv";
+    const LOG_TOPIC = "munene-cv-logbook-9f4a2c";
     const VCARD_TEXT = [
       "BEGIN:VCARD",
       "VERSION:3.0",
@@ -350,8 +461,96 @@
       }
       note.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
     }
-    document.getElementById("refreshStats").addEventListener("click", loadStats);
+
+    // Log Book
+    let allLogs = [];
+    const tbody = document.getElementById("logTableBody");
+    const eventFilter = document.getElementById("eventFilter");
+    const logSearch = document.getElementById("logSearch");
+    const logNote = document.getElementById("logNote");
+
+    function renderLogTable() {
+      const evt = eventFilter.value;
+      const q = (logSearch.value || "").trim().toLowerCase();
+      const filtered = allLogs.filter((item) => {
+        if (evt && item.event !== evt) return false;
+        if (q) {
+          const hay = JSON.stringify(item).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);">No matching log entries yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((e) => {
+        const timeStr = e.ts ? new Date(e.ts).toLocaleString() : "—";
+        const badgeCls = e.event === "CONTACT_FORM" ? "evt-badge contact" : "evt-badge";
+        const devStr = `${e.device || "?"} / ${e.os || "?"} / ${e.browser || "?"}`;
+        return `<tr>
+          <td>${timeStr}</td>
+          <td><span class="${badgeCls}">${e.event || "EVENT"}</span></td>
+          <td>${e.location || "Unknown"}</td>
+          <td>${e.tz || "—"}</td>
+          <td>${devStr}</td>
+          <td>${e.lang || "EN"}</td>
+          <td>${e.ref || "Direct"}</td>
+          <td>${e.screen || "—"}</td>
+          <td>${e.note || "—"}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    async function loadLogBook() {
+      try {
+        const r = await fetch(`https://ntfy.sh/${LOG_TOPIC}/json?poll=1&since=all`);
+        const text = await r.text();
+        const lines = text.trim().split("\n").filter(Boolean);
+        const parsed = [];
+        for (const line of lines) {
+          try {
+            const msg = JSON.parse(line);
+            if (msg.event === "message" && msg.message) {
+              parsed.push(JSON.parse(msg.message));
+            }
+          } catch {}
+        }
+        allLogs = parsed.reverse();
+        renderLogTable();
+        logNote.textContent = `Showing ${allLogs.length} recent log book entries (from consented visitors).`;
+      } catch {
+        logNote.textContent = "Could not load remote log book right now.";
+      }
+    }
+
+    eventFilter.addEventListener("change", renderLogTable);
+    logSearch.addEventListener("input", renderLogTable);
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!allLogs.length) return;
+      const headers = ["ts", "event", "location", "tz", "device", "os", "browser", "lang", "ref", "screen", "note"];
+      const rows = [headers.join(",")].concat(
+        allLogs.map((r) => headers.map((h) => `"${String(r[h] || "").replace(/"/g, '""')}"`).join(","))
+      );
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "munene-cv-logbook.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("refreshStats").addEventListener("click", () => {
+      loadStats();
+      loadLogBook();
+    });
+
     loadStats();
+    loadLogBook();
   </script>
 </body>
 </html>

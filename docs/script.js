@@ -374,7 +374,7 @@
   }
 
   // =========================================
-  // DIRECT EMAIL CONTACT FORM
+  // DIRECT EMAIL CONTACT FORM + MAILTO FALLBACK
   // =========================================
   const contactForm = document.getElementById("contactForm");
   const sendMsgBtn = document.getElementById("sendMsgBtn");
@@ -389,11 +389,41 @@
         formStatus.textContent = "[...] Transmitting message...";
       }
 
+      const fd = new FormData(contactForm);
+      const senderName = (fd.get("name") || "").toString().trim();
+      const senderEmail = (fd.get("email") || "").toString().trim();
+      const senderOrg = (fd.get("organization") || "").toString().trim();
+      const senderMsg = (fd.get("message") || "").toString().trim();
+
+      // Always record inquiry alert to owner logbook if consented
+      logEvent("CONTACT_FORM", { note: `${senderName} (${senderEmail})` });
+
+      if (!isLive) {
+        const mailto = `mailto:cdaymian@gmail.com?subject=${encodeURIComponent("Portfolio Inquiry from " + senderName)}&body=${encodeURIComponent(`From: ${senderName} <${senderEmail}>\nOrg: ${senderOrg}\n\n${senderMsg}`)}`;
+        if (formStatus) {
+          formStatus.classList.add("error");
+          formStatus.innerHTML = `[LOCAL] Opened via mail app — FormSubmit requires live https:// hosting. <a href="${mailto}" style="color:#4ade80;text-decoration:underline;">Click here if not opened</a>`;
+        }
+        window.location.href = mailto;
+        if (sendMsgBtn) sendMsgBtn.disabled = false;
+        return;
+      }
+
       try {
         const res = await fetch("https://formsubmit.co/ajax/cdaymian@gmail.com", {
           method: "POST",
-          headers: { Accept: "application/json" },
-          body: new FormData(contactForm)
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            name: senderName,
+            email: senderEmail,
+            organization: senderOrg,
+            message: senderMsg,
+            _subject: `Terminal CV Inquiry from ${senderName}`,
+            _captcha: "false"
+          })
         });
         const data = await res.json();
         if (res.ok && (data.success === "true" || data.success === true)) {
@@ -401,12 +431,13 @@
           contactForm.reset();
           pingMetric("contact_submit");
         } else {
-          throw new Error(data.message || "Failed");
+          throw new Error(data.message || "FormSubmit activation or delivery issue");
         }
-      } catch {
+      } catch (err) {
+        const mailto = `mailto:cdaymian@gmail.com?subject=${encodeURIComponent("Portfolio Inquiry from " + senderName)}&body=${encodeURIComponent(`From: ${senderName} <${senderEmail}>\nOrg: ${senderOrg}\n\n${senderMsg}`)}`;
         if (formStatus) {
           formStatus.classList.add("error");
-          formStatus.textContent = "[ERR] Transmission failed — please email cdaymian@gmail.com directly.";
+          formStatus.innerHTML = `[INFO] ${err.message}. <a href="${mailto}" style="color:#4ade80;text-decoration:underline;">Send via Email App instead</a>`;
         }
       } finally {
         if (sendMsgBtn) sendMsgBtn.disabled = false;
@@ -533,6 +564,7 @@
         if (!pongCanvas.dataset.counted) {
           pongCanvas.dataset.counted = "1";
           pingMetric("pong_plays");
+          logEvent("PONG_PLAY");
         }
         rafId = requestAnimationFrame(stepPong);
       } else {
@@ -579,11 +611,13 @@
   }
 
   // =========================================
-  // COOKIE CONSENT & CONSENT-GATED ANALYTICS
+  // COOKIE CONSENT & CONSENT-GATED LOG BOOK ANALYTICS
   // =========================================
   const isLive = window.location.protocol === "http:" || window.location.protocol === "https:";
   const NAMESPACE = "chrisdamian-munene-cv";
+  const LOG_TOPIC = "munene-cv-logbook-9f4a2c";
   const CONSENT_KEY = "munene_cookie_consent";
+  const GEO_CACHE_KEY = "munene_geo_cache";
 
   const cookieBanner = document.getElementById("cookieBanner");
   const cookieModal = document.getElementById("cookieModal");
@@ -604,6 +638,75 @@
     fetch(`https://abacus.jasoncameron.dev/hit/${NAMESPACE}/${metric}`, { method: "GET" }).catch(() => {});
   }
 
+  function detectClientInfo() {
+    const ua = navigator.userAgent || "";
+    const isMobile = window.innerWidth <= 780 || /Mobi|Android|iPhone/i.test(ua);
+    const device = /iPad|Tablet/i.test(ua) ? "Tablet" : isMobile ? "Mobile" : "Desktop";
+    let os = "Other";
+    if (/Windows/i.test(ua)) os = "Windows";
+    else if (/Android/i.test(ua)) os = "Android";
+    else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+    else if (/Mac OS X/i.test(ua)) os = "macOS";
+    else if (/Linux/i.test(ua)) os = "Linux";
+
+    let browser = "Browser";
+    if (/Edg\//i.test(ua)) browser = "Edge";
+    else if (/Chrome\//i.test(ua)) browser = "Chrome";
+    else if (/Firefox\//i.test(ua)) browser = "Firefox";
+    else if (/Safari\//i.test(ua)) browser = "Safari";
+
+    const rawRef = (document.referrer || "").toLowerCase();
+    let ref = "Direct / QR Scan";
+    if (rawRef.includes("linkedin")) ref = "LinkedIn";
+    else if (rawRef.includes("github")) ref = "GitHub";
+    else if (rawRef.includes("google")) ref = "Google";
+    else if (rawRef) ref = rawRef.replace(/^https?:\/\//, "").split("/")[0];
+
+    return {
+      device,
+      os,
+      browser,
+      screen: `${window.screen.width}x${window.screen.height}`,
+      lang: (localStorage.getItem(LANG_KEY) || "en").toUpperCase(),
+      tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+      ref
+    };
+  }
+
+  async function getVisitorLocation() {
+    const cached = sessionStorage.getItem(GEO_CACHE_KEY);
+    if (cached) return cached;
+    try {
+      const r = await fetch("https://ipwho.is/");
+      const d = await r.json();
+      const loc = d && d.success !== false && d.city ? `${d.city}, ${d.country}` : "Unknown";
+      sessionStorage.setItem(GEO_CACHE_KEY, loc);
+      return loc;
+    } catch {
+      return "Unknown";
+    }
+  }
+
+  async function logEvent(eventName, extra = {}) {
+    if (!hasConsent()) return;
+    const info = detectClientInfo();
+    const location = isLive ? await getVisitorLocation() : "Local";
+    const entry = {
+      ts: new Date().toISOString(),
+      event: eventName.toUpperCase(),
+      location,
+      ...info,
+      ...extra
+    };
+    if (isLive) {
+      fetch(`https://ntfy.sh/${LOG_TOPIC}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry)
+      }).catch(() => {});
+    }
+  }
+
   function recordVisitMetrics() {
     if (!isLive || !hasConsent()) return;
     if (sessionStorage.getItem("munene_cv_visited") === "1") return;
@@ -611,10 +714,10 @@
 
     pingMetric("visits");
     pingMetric("consent_accepted");
-    const isMobile = window.innerWidth <= 780 || /Mobi|Android|iPhone/i.test(navigator.userAgent);
-    pingMetric(isMobile ? "mobile_visits" : "desktop_visits");
-    const ref = (document.referrer || "").toLowerCase();
-    pingMetric(ref.includes("linkedin") ? "linkedin_ref" : "direct_qr_visits");
+    const info = detectClientInfo();
+    pingMetric(info.device === "Mobile" ? "mobile_visits" : "desktop_visits");
+    pingMetric(info.ref === "LinkedIn" ? "linkedin_ref" : "direct_qr_visits");
+    logEvent("VISIT");
   }
 
   function setConsent(choice) {
@@ -658,6 +761,9 @@
   }
 
   document.querySelectorAll("[data-track]").forEach((el) => {
-    el.addEventListener("click", () => pingMetric(el.dataset.track));
+    el.addEventListener("click", () => {
+      pingMetric(el.dataset.track);
+      logEvent(el.dataset.track);
+    });
   });
 })();
